@@ -1,7 +1,0 @@
-{
- "author": "Denys Piven",
- "github": "DenysPiven",
- "date": "2026-12-07",
- "method": "Start: the 12504-word record code (Mea), which was not maximal: word 001F003F could be added (12505). Then ruin and recreate: repeatedly drop the code words matching a random coordinate pattern (about 600-1300 words), enumerate every compatible weight-11 word, refill with an iterated local search for maximum independent set (10-20 s per round), keep equal or larger results. Four chains, about two hours on a laptop; tools in search/.",
- "previous": 12504
-}
