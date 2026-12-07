@@ -66,8 +66,33 @@ def cell_value(td):
     def labs(part):
         return [x for sup in re.findall(r"<sup>(.*?)</sup>", part) for x in re.split(r"[\s,]+", text_of(sup)) if x]
     lsrc, usrc = labs(halves[0]), labs(halves[1])
-    return dict(lo=lo, hi=hi, lsrc=lsrc, usrc=usrc,
+    return dict(lo=lo, hi=hi, lsrc=lsrc, usrc=usrc, dot=bool(m.group(2)),
                 link=("https://aeb.win.tue.nl/codes/" + link.group(1)) if link else "")
+
+
+def johnson_d4(cells):
+    """Fill missing d=4 upper bounds with the iterated Johnson bound over smaller cells:
+    A(n,4,w) <= floor(n/w * A(n-1,4,w-1)) and A(n,4,w) <= floor(n/(n-w) * A(n-1,4,w)),
+    using the proven optima (dotted values) where the table has them."""
+    exact = {(c["n"], c["w"]): c["hi"] for c in cells if c["d"] == 4 and c["hi"] is not None}
+    memo = {}
+
+    def ub(n, w):
+        w = min(w, n - w)
+        if w <= 1:
+            return 1
+        if w == 2:
+            return n // 2
+        if (n, w) in exact:
+            return exact[(n, w)]
+        if (n, w) not in memo:
+            memo[(n, w)] = min(n * ub(n - 1, w - 1) // w, n * ub(n - 1, w) // (n - w))
+        return memo[(n, w)]
+
+    for c in cells:
+        if c["d"] == 4 and c["hi"] is None:
+            c["hi"] = max(ub(c["n"], c["w"]), c["lo"])
+            c["usrc"] = ["J"]
 
 
 def parse(page):
@@ -95,6 +120,8 @@ def parse(page):
                     v = cell_value(td)
                     if v is None:
                         continue
+                    if d == 4 and not v["dot"]:
+                        v["hi"] = None  # the d=4 table gives lower bounds only; a dot marks an optimum
                     v.update(n=n, d=d, w=w, recent=('class="nw"' in attrs or 'class="nw"' in td))
                     cells.append(v)
     seen, uniq = set(), []
@@ -104,6 +131,9 @@ def parse(page):
             seen.add(k)
             uniq.append({k2: c[k2] for k2 in ("n", "d", "w", "lo", "hi", "lsrc", "usrc", "link", "recent")})
     uniq.sort(key=lambda c: (c["d"], c["n"], c["w"]))
+    johnson_d4(uniq)
+    by_d.setdefault("4", {})["J"] = ("Johnson bound computed by this repository from smaller cells "
+                                     "(Brouwer's d=4 table lists lower bounds only).")
     return uniq, {"global": glob, "by_d": by_d}
 
 

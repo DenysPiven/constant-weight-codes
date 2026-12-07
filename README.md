@@ -40,3 +40,9 @@ Details: [CONTRIBUTING.md](CONTRIBUTING.md).
 The table, its bounds and the record codes are the work of Andries Brouwer and of everyone
 listed in its sources. This repository only mirrors them with attribution and links back to
 the original page. New bounds found here are reported to the table's maintainer.
+
+Codes first published elsewhere (other repositories, papers, posts) are added to `codes/` with
+their author, date and a link to the original publication, after `verify.py` confirms them.
+
+For d=4 Brouwer's table lists lower bounds only. Where it marks no optimum, the map shows the
+iterated Johnson bound computed from smaller cells (source label `J`).

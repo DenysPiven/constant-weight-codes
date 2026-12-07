@@ -13,7 +13,8 @@ For a code of length n, distance d, weight w and size N:
 - `.txt`: one word per line in hexadecimal, bit i is coordinate i. An optional first line
   `$BASE=16` and lines starting with `#` are ignored.
 - `.json`: `author`, `github`, `date` (YYYY-MM-DD), `method` (a few sentences: start code,
-  search method, run time).
+  search method, run time), `previous` (the best size before yours), optional `link`.
+  The site's leaderboard credits `github` (or `author`).
 
 ## What is accepted
 

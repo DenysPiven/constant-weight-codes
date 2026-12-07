@@ -21,6 +21,7 @@
   <nav aria-label="Sections">
     <a href="#map">Map</a>
     <a href="#targets">Targets</a>
+    <a href="#people">People</a>
     <a href="#join">Join</a>
     <a href="#log">Log</a>
   </nav>
@@ -96,6 +97,17 @@
       <button type="button" data-sort="small" aria-pressed="false">Smallest codes</button>
     </div>
     <ol class="target-list" id="target-list"></ol>
+  </section>
+
+  <section id="people" class="people">
+    <div class="section-head">
+      <h2>People</h2>
+      <p>Everyone whose code raised a lower bound here, ranked by the number of cells they raised;
+        ties go to whoever closed more of the gap (bits = log₂(new size ÷ previous size), summed).
+        Codes found elsewhere are credited to their authors and link to the original. Open a pull request with a
+        better code and your name appears here.</p>
+    </div>
+    <ol class="board" id="board"></ol>
   </section>
 
   <section id="join" class="join">

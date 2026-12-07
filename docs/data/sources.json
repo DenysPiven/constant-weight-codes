@@ -87,7 +87,8 @@
   "4": {
    "p": "using partitions, see [BSSS] and here. Most of these bounds are from the Brouwer-Etzion paper.",
    "S": "The Steiner systems S(5,6,36) and S(5,6,48) yield A(36,4,6) = 62832 and A(48,4,6) = 285384 with derived designs showing A(35,4,5) = 10472, A(35,4,6) = 52360, A(47,4,5) = 35673, A(47,4,6) = 249711.",
-   "g": "A(31,4,5) ≥ 6138 and A(32,4,5) ≥ 6758 use ASL(1,31) of order 465."
+   "g": "A(31,4,5) ≥ 6138 and A(32,4,5) ≥ 6758 use ASL(1,31) of order 465.",
+   "J": "Johnson bound computed by this repository from smaller cells (Brouwer's d=4 table lists lower bounds only)."
   },
   "6": {
    "G": "from the Golay code.",

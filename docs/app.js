@@ -278,6 +278,33 @@ function renderTargets() {
   }));
 }
 
+function renderBoard() {
+  const people = new Map();
+  for (const r of state.records) {
+    const id = r.github || r.author || 'unknown';
+    const p = people.get(id) || { id, name: r.author || r.github, github: r.github, link: r.link, cells: new Set(), words: 0, bits: 0, last: '' };
+    const prev = r.previous || r.size;
+    p.cells.add(key(r.n, r.d, Math.min(r.w, r.n - r.w)));
+    p.words += Math.max(0, r.size - prev);
+    p.bits += Math.log2(r.size / prev);
+    if ((r.date || '') > p.last) p.last = r.date || '';
+    people.set(id, p);
+  }
+  const list = [...people.values()].sort((a, b) => b.cells.size - a.cells.size || b.bits - a.bits);
+  const box = $('#board');
+  if (!list.length) { fill(box, h('li', { class: 'log-empty' }, 'Nobody yet. The first accepted code puts its author here.')); return; }
+  const top = list[0].cells.size || 1;
+  fill(box, ...list.map((p, i) => h('li', {},
+    h('span', { class: 'rank', text: String(i + 1) }),
+    h('span', { class: 'who' },
+      p.github ? h('img', { src: `https://github.com/${p.github}.png?size=64`, alt: '', loading: 'lazy', width: 28, height: 28 }) : h('span', { class: 'noavatar' }),
+      p.github ? h('a', { href: `https://github.com/${p.github}`, text: p.name }) : (p.link ? h('a', { href: p.link, text: p.name }) : h('span', { text: p.name }))),
+    h('span', { class: 'score' },
+      h('span', { class: 'sbar' }, h('span', { style: `width:${Math.max(4, p.cells.size / top * 100)}%` })),
+      h('span', { class: 'num', text: `${p.cells.size} ${p.cells.size === 1 ? 'raise' : 'raises'}` })),
+    h('span', { class: 'meta', text: `+${fmt(p.words)} ${p.words === 1 ? 'word' : 'words'} · ${p.bits < 0.01 ? p.bits.toPrecision(2) : p.bits.toFixed(3)} bits closed · last ${p.last}` }))));
+}
+
 function renderLog() {
   const recs = [...state.records].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const box = $('#log-list');
@@ -285,8 +312,9 @@ function renderLog() {
   fill(box, ...recs.map(r => {
     const c = state.byKey.get(key(r.n, r.d, Math.min(r.w, r.n - r.w)));
     return h('li', {}, h('span', { class: 'when', text: r.date }),
-      h('span', { class: 'what' }, `A(${r.n},${r.d},${r.w}) ≥ `, h('em', { text: fmt(r.size) }), c ? ` (table ${fmt(c.lo0)})` : ''),
-      h('span', { class: 'how' }, `${r.author || ''}${r.github ? ` @${r.github}` : ''}. ${r.method || ''} `, h('a', { href: `${GH}/blob/main/${r.file}`, text: 'code' })));
+      h('span', { class: 'what' }, `A(${r.n},${r.d},${r.w}) ≥ `, h('em', { text: fmt(r.size) }), r.previous ? ` (was ${fmt(r.previous)})` : c ? ` (table ${fmt(c.lo0)})` : ''),
+      h('span', { class: 'how' }, `${r.author || ''}${r.github ? ` @${r.github}` : ''}. ${r.method || ''} `,
+        h('a', { href: `${GH}/blob/main/${r.file}`, text: 'code' }), r.link ? [' · ', h('a', { href: r.link, text: 'source' })] : null));
   }));
 }
 
@@ -335,7 +363,7 @@ function fromHash() {
 
 theme(); lattice(); wire();
 load().then(() => {
-  renderStats(); renderLegend(); renderTabs(); renderOverview(); renderGrid(); renderTargets(); renderLog();
+  renderStats(); renderLegend(); renderTabs(); renderOverview(); renderGrid(); renderTargets(); renderBoard(); renderLog();
   $('#prompt-text').textContent = state.prompt || 'See AGENT_PROMPT.md in the repository.';
   fromHash();
 });
