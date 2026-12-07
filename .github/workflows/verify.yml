@@ -1,0 +1,28 @@
+# Checks a pull request that submits codes. Only the files under codes/ are taken from the
+# pull request: the checker, the verifier and the table data are restored from the base branch
+# before anything runs, so a pull request cannot change the rules it is checked against.
+name: verify
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.2.6
+      - name: Use the base branch's checker, verifier and data
+        run: |
+          git fetch origin "${{ github.base_ref }}"
+          git checkout "origin/${{ github.base_ref }}" -- tools verify.py data
+      - name: Check the submitted codes
+        run: python tools/check_pr.py "origin/${{ github.base_ref }}"

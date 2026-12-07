@@ -1,0 +1,341 @@
+const REPO = 'DenysPiven/constant-weight-codes';
+const GH = `https://github.com/${REPO}`;
+
+const $ = (s, el = document) => el.querySelector(s);
+const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v == null) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()) if (k != null) el.append(k.nodeType ? k : document.createTextNode(k));
+  return el;
+};
+const fill = (el, ...kids) => el.replaceChildren(...kids.flat().filter(k => k != null && k !== false));
+const fmt = n => n.toLocaleString('en-US');
+const short = n => n < 10000 ? String(n) : n < 100000 ? (n / 1000).toFixed(1) + 'k' : Math.round(n / 1000) + 'k';
+const key = (n, d, w) => `${n}.${d}.${w}`;
+function binom(n, k) { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
+
+const state = { d: 6, filter: 'all', sort: 'room', sel: null, cells: [], byKey: new Map(), sources: { global: {}, by_d: {} }, records: [], claims: new Map(), prompt: '' };
+
+async function getJSON(url, fallback) {
+  try { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw 0; return await r.json(); } catch { return fallback; }
+}
+
+/* ---------- data ---------- */
+async function load() {
+  const [table, sources, records, prompt] = await Promise.all([
+    getJSON('data/table.json', { cells: [] }),
+    getJSON('data/sources.json', { global: {}, by_d: {} }),
+    getJSON('data/records.json', []),
+    fetch('data/AGENT_PROMPT.md').then(r => r.ok ? r.text() : '').catch(() => ''),
+  ]);
+  state.sources = sources; state.records = records; state.prompt = prompt.trim();
+  $('#synced').textContent = table.fetched || 'unknown';
+  const best = new Map();
+  for (const r of records) {
+    const w = Math.min(r.w, r.n - r.w), k = key(r.n, r.d, w);
+    if (!best.has(k) || best.get(k).size < r.size) best.set(k, r);
+  }
+  state.cells = table.cells.map(c => {
+    const rec = best.get(key(c.n, c.d, c.w));
+    const lo = rec ? Math.max(rec.size, c.lo) : c.lo;
+    const open = lo < c.hi;
+    const room = open ? Math.log2(c.hi / lo) : 0;
+    return { ...c, lo0: c.lo, lo, open, room, rec: rec && rec.size > c.lo ? rec : null };
+  });
+  for (const c of state.cells) state.byKey.set(key(c.n, c.d, c.w), c);
+  loadClaims();
+}
+
+async function loadClaims() {
+  let issues = null;
+  try { const s = sessionStorage.getItem('cwc-claims'); if (s) { const o = JSON.parse(s); if (Date.now() - o.t < 600000) issues = o.v; } } catch {}
+  if (!issues) {
+    issues = await getJSON(`https://api.github.com/repos/${REPO}/issues?labels=claim&state=open&per_page=100`, []);
+    try { sessionStorage.setItem('cwc-claims', JSON.stringify({ t: Date.now(), v: issues })); } catch {}
+  }
+  for (const i of Array.isArray(issues) ? issues : []) {
+    const m = /A\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/.exec(i.title || '');
+    if (!m) continue;
+    let [n, d, w] = m.slice(1).map(Number); w = Math.min(w, n - w);
+    const k = key(n, d, w);
+    if (!state.claims.has(k)) state.claims.set(k, []);
+    state.claims.get(k).push({ user: i.user?.login, url: i.html_url, date: (i.created_at || '').slice(0, 10) });
+  }
+  if (state.claims.size) { renderGrid(); renderTargets(); if (state.sel) renderDetail(state.sel); }
+}
+
+/* ---------- colour ---------- */
+const tOf = c => Math.min(1, c.room / 3.4);
+const colour = c => `color-mix(in oklch, var(--loose) ${Math.round(tOf(c) * 100)}%, var(--tight))`;
+
+/* ---------- hero ---------- */
+function renderStats() {
+  const all = state.cells, open = all.filter(c => c.open), mine = all.filter(c => c.rec);
+  const bits = open.reduce((s, c) => s + c.room, 0);
+  const gained = mine.reduce((s, c) => s + Math.log2(c.lo / c.lo0), 0);
+  const stats = [['cells', fmt(all.length)], ['open', fmt(open.length)], ['settled', fmt(all.length - open.length)], ['improved here', fmt(mine.length), 'mine']];
+  fill($('#stats'), ...stats.map(([k, v, cls]) => h('div', {}, h('dt', { text: k }), h('dd', { class: cls, text: v }))));
+  const bins = [0, 0, 0, 0, 0];
+  for (const c of open) if (!c.rec) bins[Math.min(4, Math.floor(tOf(c) * 5))]++;
+  const total = all.length, seg = [];
+  seg.push(h('span', { style: `width:${(all.length - open.length - mine.filter(c => !c.open).length) / total * 100}%;background:var(--exact)`, title: 'settled' }));
+  bins.forEach((b, i) => seg.push(h('span', { style: `width:${b / total * 100}%;background:color-mix(in oklch, var(--loose) ${i * 25}%, var(--tight))`, title: `${b} open cells` })));
+  seg.push(h('span', { style: `width:${mine.length / total * 100}%;background:var(--mine)`, title: `${mine.length} improved here` }));
+  const m = $('#meter'); fill(m, ...seg);
+  m.setAttribute('aria-label', `${all.length - open.length} settled cells, ${open.length} open, ${mine.length} improved here`);
+  $('#meter-note').textContent = `${open.length} of ${all.length} cells are open. Their ranges add up to ${bits.toFixed(0)} bits of uncertainty `
+    + `(log₂ of upper ÷ lower, summed over open cells)` + (mine.length ? `; codes from this repository removed ${gained.toFixed(2)} bits so far.` : '; nothing removed here yet.');
+}
+
+function lattice() {
+  const cv = $('#lattice'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, rows = [], off = 0, last = 0, visible = true, cs = 14;
+  const rgb = () => getComputedStyle(document.documentElement).getPropertyValue('--lattice').trim() || '240,164,58';
+  function size() {
+    const r = devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    cs = W < 600 ? 11 : 14;
+    const cols = Math.ceil(W / cs) + 1;
+    rows = Array.from({ length: Math.ceil(H / cs) + 2 }, () => makeRow(cols));
+  }
+  function makeRow(cols) {
+    // a constant weight word: exactly a third of the bits set
+    const bits = new Uint8Array(cols); let k = Math.floor(cols / 3);
+    while (k) { const i = Math.random() * cols | 0; if (!bits[i]) { bits[i] = 1; k--; } }
+    return { bits, glow: Math.random() < .07 };
+  }
+  function draw(t) {
+    if (!visible) { requestAnimationFrame(draw); return; }
+    if (t - last > 40 || reduce) {
+      last = t; ctx.clearRect(0, 0, W, H);
+      const c = rgb();
+      const g = ctx.createLinearGradient(W, 0, 0, H);
+      for (let y = 0; y < rows.length; y++) {
+        const row = rows[y], yy = y * cs - off;
+        for (let x = 0; x < row.bits.length; x++) {
+          if (!row.bits[x]) continue;
+          const fade = Math.max(0, Math.min(1, (x * cs) / W * 1.4 - .25)) * Math.max(0, 1 - yy / H * .2);
+          ctx.fillStyle = `rgba(${c},${(row.glow ? .5 : .1) * fade})`;
+          ctx.fillRect(x * cs + 2, yy + 2, cs - 5, cs - 5);
+        }
+      }
+      if (!reduce) { off += .35; if (off >= cs) { off = 0; rows.shift(); rows.push(makeRow(rows[0].bits.length)); } }
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize', size);
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(cv);
+  requestAnimationFrame(draw);
+}
+
+/* ---------- map ---------- */
+const ds = () => [...new Set(state.cells.map(c => c.d))].sort((a, b) => a - b);
+const cellsOf = d => state.cells.filter(c => c.d === d);
+
+function renderOverview() {
+  const box = $('#overview'); fill(box, );
+  for (const d of ds()) {
+    const cs = cellsOf(d), ns = cs.map(c => c.n), ws = cs.map(c => c.w);
+    const n0 = Math.min(...ns), n1 = Math.max(...ns), w0 = Math.min(...ws), w1 = Math.max(...ws), s = 6;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', (w1 - w0 + 1) * s); svg.setAttribute('height', (n1 - n0 + 1) * s); svg.setAttribute('aria-hidden', 'true');
+    for (const c of cs) {
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('x', (c.w - w0) * s); r.setAttribute('y', (c.n - n0) * s); r.setAttribute('width', s - 1); r.setAttribute('height', s - 1);
+      r.setAttribute('style', `fill:${c.rec ? 'var(--mine)' : c.open ? colour(c) : 'var(--exact)'}`);
+      svg.append(r);
+    }
+    const open = cs.filter(c => c.open).length;
+    box.append(h('button', { class: 'mini', type: 'button', 'aria-current': String(d === state.d), 'aria-label': `d = ${d}: ${open} open of ${cs.length}`, onclick: () => selectD(d, true) },
+      h('b', { text: `d=${d} · ${open}/${cs.length}` }), svg));
+  }
+}
+
+function renderTabs() {
+  fill($('#dtabs'), ...ds().map(d => h('button', { type: 'button', role: 'tab', 'aria-selected': String(d === state.d), onclick: () => selectD(d) }, `d = ${d}`)));
+}
+
+function selectD(d, scroll) {
+  state.d = d; renderTabs(); renderGrid(); renderOverview();
+  if (scroll) $('#map .map-tools').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderGrid() {
+  const cs = cellsOf(state.d);
+  const ns = [...new Set(cs.map(c => c.n))].sort((a, b) => a - b);
+  const ws = [...new Set(cs.map(c => c.w))].sort((a, b) => a - b);
+  const g = $('#grid');
+  g.style.gridTemplateColumns = `34px repeat(${ws.length}, var(--cell))`;
+  const kids = [h('div', { class: 'corner', text: 'n\\w' }), ...ws.map(w => h('div', { class: 'gh', text: w }))];
+  for (const n of ns) {
+    kids.push(h('div', { class: 'gh row', text: n }));
+    for (const w of ws) {
+      const c = state.byKey.get(key(n, state.d, w));
+      if (!c) { kids.push(h('div', { class: 'cell empty' })); continue; }
+      const k = key(c.n, c.d, c.w);
+      const dim = (state.filter === 'open' && !c.open) || (state.filter === 'mine' && !c.rec);
+      const cls = ['cell', c.open ? 'open' : 'exact', c.rec && 'mine', c.recent && 'recent', state.claims.has(k) && 'claimed', dim && 'dim'].filter(Boolean).join(' ');
+      kids.push(h('button', {
+        class: cls, type: 'button', style: c.open ? `background:${colour(c)}` : null,
+        'aria-pressed': String(state.sel === k),
+        'aria-label': `A(${c.n},${c.d},${c.w}) ${c.open ? `between ${c.lo} and ${c.hi}` : `= ${c.lo}`}`,
+        title: `A(${c.n},${c.d},${c.w}) ${c.open ? `${fmt(c.lo)} – ${fmt(c.hi)}` : '= ' + fmt(c.lo)}`,
+        onclick: () => openCell(k),
+      }, short(c.lo)));
+    }
+  }
+  fill(g, ...kids);
+}
+
+function renderLegend() {
+  fill($('#legend'), 
+    h('li', {}, h('span', { class: 'ramp' }), 'little room → lots of room'),
+    h('li', {}, h('span', { class: 'sw', style: 'background:var(--exact)' }), 'settled: lower = upper'),
+    h('li', {}, h('span', { class: 'sw', style: 'background:var(--tight);box-shadow:inset 0 0 0 2px var(--mine)' }), 'improved in this repository'),
+    h('li', {}, h('span', { class: 'sw', style: 'background:var(--loose)' }, h('i', { style: 'position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--bg)' })), 'changed in the table recently'),
+    h('li', {}, h('span', { class: 'sw', style: 'background:var(--loose)' }, h('i', { style: 'position:absolute;bottom:3px;left:3px;width:6px;height:2px;background:var(--bg)' })), 'claimed by someone'),
+  );
+}
+
+/* ---------- detail ---------- */
+function labelText(lab, d) {
+  return state.sources.by_d?.[String(d)]?.[lab] || state.sources.global?.[lab] || '';
+}
+
+function openCell(k, push = true) {
+  const c = state.byKey.get(k); if (!c) return;
+  if (c.d !== state.d) { state.d = c.d; renderTabs(); renderOverview(); }
+  state.sel = k; renderGrid(); renderDetail(k);
+  if (push) history.replaceState(null, '', `#A${c.n}-${c.d}-${c.w}`);
+  $('#detail').classList.add('open');
+}
+
+function renderDetail(k) {
+  const c = state.byKey.get(k), el = $('#detail');
+  const claims = state.claims.get(k) || [];
+  const t = c.w - c.d / 2;
+  const status = c.rec ? ['mine', 'improved here'] : c.open ? ['open', 'open'] : ['exact', 'settled'];
+  const pct = v => `${Math.max(.5, Math.min(100, v / c.hi * 100))}%`;
+  const track = h('div', { class: 'track' },
+    h('span', { class: 'fill', style: `width:${pct(c.lo0)}` }),
+    c.rec ? h('span', { class: 'gain', style: `left:${pct(c.lo0)};width:calc(${pct(c.lo)} - ${pct(c.lo0)} + 2px)` }) : null,
+    c.rec ? h('span', { class: 'tick', style: `left:${pct(c.lo0)}`, title: `table: ${c.lo0}` }) : null);
+  const src = (title, labs, fallback) => h('div', { class: 'src' }, h('div', {}, h('span', { text: title + ': ' }),
+    labs.length ? labs.map(l => h('b', { text: l })) : h('span', { class: 'muted', text: fallback })),
+    ...labs.map(l => labelText(l, c.d)).filter(Boolean).map(s => h('p', { text: s })));
+  const issueUrl = `${GH}/issues/new?template=claim.yml&title=${encodeURIComponent(`Claim A(${c.n},${c.d},${c.w})`)}&cell=${encodeURIComponent(`A(${c.n},${c.d},${c.w})`)}`;
+  const cellPrompt = `Target cell: A(${c.n},${c.d},${c.w}), current bounds ${c.lo} to ${c.hi}${c.link ? `; record code: ${c.link}` : ''}.\n\n${state.prompt}`;
+  fill(el, 
+    h('button', { class: 'btn close-detail', type: 'button', 'aria-label': 'Close', onclick: () => el.classList.remove('open') }, '✕'),
+    h('p', { class: `status ${status[0]}`, text: status[1] }),
+    h('h3', {}, `A(${c.n},${c.d},${c.w})`, h('small', { text: c.w * 2 !== c.n ? `= A(${c.n},${c.d},${c.n - c.w})` : '' })),
+    h('div', { class: 'range' },
+      h('div', { class: 'range-nums' },
+        h('span', {}, h('small', { text: 'lower bound' }), fmt(c.lo)),
+        h('span', {}, h('small', { text: 'upper bound' }), fmt(c.hi))),
+      track,
+      h('p', { class: 'range-note', text: c.open
+        ? `The upper bound is ${(c.hi / c.lo).toFixed(2)}× the lower bound (${c.room.toFixed(2)} bits of room).` + (c.rec ? ` Raised here from ${fmt(c.lo0)}.` : '')
+        : 'Bounds meet: this value is known exactly.' })),
+    h('dl', { class: 'facts' },
+      h('dt', { text: 'Words of weight w' }), h('dd', { class: 'num', text: fmt(binom(c.n, c.w)) }),
+      h('dt', { text: 'Conflict' }), h('dd', { text: `two words share more than ${t} ones` })),
+    src('Lower bound', c.lsrc, c.n <= 28 ? 'unmarked: BSSS (1990)' : 'unmarked'),
+    src('Upper bound', c.usrc, c.n <= 28 ? 'unmarked: AVZ (2000)' : 'unmarked'),
+    c.rec ? h('div', { class: 'src' }, h('div', {}, 'This repository: ', h('b', { text: fmt(c.rec.size) })),
+      h('p', {}, `${c.rec.author || c.rec.github} · ${c.rec.date} · `, h('a', { href: `${GH}/blob/main/${c.rec.file}`, text: 'code' })),
+      c.rec.method ? h('p', { text: c.rec.method }) : null) : null,
+    claims.length ? h('p', { class: 'claims' }, 'Claimed: ', ...claims.map((x, i) => [i ? ', ' : '', h('a', { href: x.url, text: `@${x.user}` }), ` (${x.date})`])) : null,
+    h('div', { class: 'actions' },
+      c.open ? h('a', { class: 'btn primary', href: issueUrl, target: '_blank', rel: 'noopener' }, 'Claim this cell') : null,
+      c.link ? h('a', { class: 'btn', href: c.link, target: '_blank', rel: 'noopener' }, 'Record code') : null,
+      c.open ? h('button', { class: 'btn', type: 'button', onclick: () => copy(cellPrompt, 'Prompt for this cell copied') }, 'Copy agent prompt') : null,
+      c.link ? h('button', { class: 'btn', type: 'button', onclick: () => copy(`python tools/fetch_code.py ${c.n} ${c.d} ${c.w} work/start.txt`, 'Command copied') }, 'Copy fetch command') : null),
+  );
+}
+
+/* ---------- targets & log ---------- */
+function renderTargets() {
+  let list = state.cells.filter(c => c.open && c.link);
+  if (state.sort === 'room') list.sort((a, b) => b.room - a.room);
+  if (state.sort === 'recent') list.sort((a, b) => (b.recent - a.recent) || b.room - a.room);
+  if (state.sort === 'small') list.sort((a, b) => a.lo - b.lo);
+  fill($('#target-list'), ...list.slice(0, 36).map(c => {
+    const k = key(c.n, c.d, c.w), claimed = state.claims.has(k);
+    const flags = [c.recent && h('span', { class: 'hot', text: 'moved recently' }), claimed && 'claimed', c.rec && 'improved here'].filter(Boolean);
+    return h('li', {}, h('button', { type: 'button', onclick: () => { openCell(k); $('#map').scrollIntoView({ behavior: 'smooth' }); } },
+      h('span', { class: 'tname', text: `A(${c.n},${c.d},${c.w})` }),
+      h('span', { class: 'tbar' }, h('span', { style: `width:${c.lo / c.hi * 100}%;background:${colour(c)}` })),
+      h('span', { class: 'tval', text: `${short(c.lo)} – ${short(c.hi)}` }),
+      flags.length ? h('span', { class: 'tflags' }, ...flags.flatMap((f, i) => i ? [' · ', f] : [f])) : null));
+  }));
+}
+
+function renderLog() {
+  const recs = [...state.records].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const box = $('#log-list');
+  if (!recs.length) { fill(box, h('li', { class: 'log-empty' }, 'No new records yet. The first one will appear here.')); return; }
+  fill(box, ...recs.map(r => {
+    const c = state.byKey.get(key(r.n, r.d, Math.min(r.w, r.n - r.w)));
+    return h('li', {}, h('span', { class: 'when', text: r.date }),
+      h('span', { class: 'what' }, `A(${r.n},${r.d},${r.w}) ≥ `, h('em', { text: fmt(r.size) }), c ? ` (table ${fmt(c.lo0)})` : ''),
+      h('span', { class: 'how' }, `${r.author || ''}${r.github ? ` @${r.github}` : ''}. ${r.method || ''} `, h('a', { href: `${GH}/blob/main/${r.file}`, text: 'code' })));
+  }));
+}
+
+/* ---------- misc ---------- */
+async function copy(text, msg) {
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = h('textarea', { style: 'position:fixed;opacity:0' }); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(copy.t); copy.t = setTimeout(() => el.classList.remove('show'), 1600);
+}
+
+function theme() {
+  $('#theme').addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    const next = cur === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('cwc-theme', next); } catch {}
+  });
+}
+
+function wire() {
+  for (const b of document.querySelectorAll('[data-filter]')) b.addEventListener('click', () => {
+    state.filter = b.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderGrid();
+  });
+  for (const b of document.querySelectorAll('[data-sort]')) b.addEventListener('click', () => {
+    state.sort = b.dataset.sort;
+    document.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    renderTargets();
+  });
+  $('#find').addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const m = e.target.value.match(/\d+/g); if (!m || m.length < 3) return;
+    let [n, d, w] = m.map(Number); w = Math.min(w, n - w);
+    const k = key(n, d, w);
+    if (state.byKey.has(k)) openCell(k); else copy('', `A(${n},${d},${w}) is not in the table`);
+  });
+  $('#copy-prompt').addEventListener('click', () => copy(state.prompt, 'Prompt copied'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') $('#detail').classList.remove('open'); });
+}
+
+function fromHash() {
+  const m = location.hash.match(/^#A(\d+)-(\d+)-(\d+)$/);
+  if (m) { const [n, d, w] = m.slice(1).map(Number); openCell(key(n, d, Math.min(w, n - w)), false); }
+}
+
+theme(); lattice(); wire();
+load().then(() => {
+  renderStats(); renderLegend(); renderTabs(); renderOverview(); renderGrid(); renderTargets(); renderLog();
+  $('#prompt-text').textContent = state.prompt || 'See AGENT_PROMPT.md in the repository.';
+  fromHash();
+});

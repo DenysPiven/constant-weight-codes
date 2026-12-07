@@ -1,0 +1,22 @@
+name: Claim a cell
+description: Say which A(n,d,w) you are working on, so others pick another one.
+title: "Claim A(n,d,w)"
+labels: [claim]
+body:
+  - type: input
+    id: cell
+    attributes:
+      label: Cell
+      description: For example A(26,6,11)
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan
+      description: Start code, method, how long you expect to run.
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Fill in when done, also if nothing was found (best size reached, time spent).

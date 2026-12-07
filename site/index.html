@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Constant Weight Codes</title>
+<meta name="description" content="An open, verifiable effort to raise the lower bounds in Brouwer's table of binary constant weight codes A(n,d,w). Map of every cell, how far apart its bounds are, and how to help.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c1117'/%3E%3Cg fill='%23f0a43a'%3E%3Crect x='6' y='6' width='5' height='5'/%3E%3Crect x='21' y='6' width='5' height='5'/%3E%3Crect x='13.5' y='13.5' width='5' height='5'/%3E%3Crect x='6' y='21' width='5' height='5'/%3E%3C/g%3E%3Crect x='21' y='21' width='5' height='5' fill='%233fb6a8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  try { const t = localStorage.getItem('cwc-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Constant Weight Codes, top">A<span>(n,d,w)</span></a>
+  <nav aria-label="Sections">
+    <a href="#map">Map</a>
+    <a href="#targets">Targets</a>
+    <a href="#join">Join</a>
+    <a href="#log">Log</a>
+  </nav>
+  <div class="bar-end">
+    <a class="icon-link" href="https://github.com/DenysPiven/constant-weight-codes" aria-label="Repository on GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+    </a>
+    <button class="icon-link" id="theme" type="button" aria-label="Switch colour theme">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="lattice" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <p class="eyebrow">Brouwer's table of binary constant weight codes</p>
+      <h1>Most cells are still open questions.</h1>
+      <p class="lede">A(n,d,w) is the largest set of length-<i>n</i> binary words with exactly <i>w</i> ones,
+        any two differing in at least <i>d</i> places. For most cells we only know a range:
+        a code somebody built, and a proof that nothing bigger exists. This is a shared place to
+        narrow those ranges with codes anyone can check.</p>
+      <dl class="stats" id="stats"></dl>
+      <div class="meter" id="meter" role="img"></div>
+      <p class="meter-note" id="meter-note"></p>
+    </div>
+  </section>
+
+  <section id="map" class="map-section">
+    <div class="section-head">
+      <h2>The map</h2>
+      <p>One grid per minimum distance <i>d</i>: rows are lengths <i>n</i>, columns are weights <i>w</i>.
+        Colour shows how much room is left between the bounds. Pick a cell.</p>
+    </div>
+    <div class="overview" id="overview" aria-label="All distances at a glance"></div>
+    <div class="map-tools">
+      <div class="tabs" id="dtabs" role="tablist" aria-label="Minimum distance"></div>
+      <div class="filters">
+        <label class="find"><span class="sr">Find a cell</span>
+          <input id="find" type="search" inputmode="numeric" placeholder="n d w, e.g. 26 6 11" autocomplete="off">
+        </label>
+        <div class="seg" role="group" aria-label="Show">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="open" aria-pressed="false">Open</button>
+          <button type="button" data-filter="mine" aria-pressed="false">Improved here</button>
+        </div>
+      </div>
+    </div>
+    <ul class="legend" id="legend"></ul>
+    <div class="map-body">
+      <div class="grid-wrap" id="grid-wrap">
+        <div class="grid" id="grid"></div>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite">
+        <div class="detail-empty">
+          <p>Select a cell to see its bounds, sources and the record code.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="targets" class="targets">
+    <div class="section-head">
+      <h2>Targets</h2>
+      <p>Open cells with a downloadable record code, sorted by how much room the bounds leave.
+        Recent activity in the table is marked; a claimed cell has someone working on it.</p>
+    </div>
+    <div class="target-tools seg" role="group" aria-label="Sort targets">
+      <button type="button" data-sort="room" aria-pressed="true">Most room</button>
+      <button type="button" data-sort="recent" aria-pressed="false">Recently moved</button>
+      <button type="button" data-sort="small" aria-pressed="false">Smallest codes</button>
+    </div>
+    <ol class="target-list" id="target-list"></ol>
+  </section>
+
+  <section id="join" class="join">
+    <div class="section-head">
+      <h2>Join</h2>
+      <p>Work by hand or point a coding agent at a cell. Everything is checked by the same
+        verifier: every pair of words, no sampling.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Claim</b> a cell: open an issue <code>Claim A(n,d,w)</code>.</li>
+      <li><b>Fetch</b> the record: <code>python tools/fetch_code.py n d w work/start.txt</code></li>
+      <li><b>Search</b> with the tools in <code>search/</code> or your own ideas.</li>
+      <li><b>Verify</b>: <code>python verify.py work/best.txt n d w</code> must print OK.</li>
+      <li><b>Submit</b> a pull request with <code>codes/d&lt;d&gt;/a&lt;n&gt;.&lt;d&gt;.&lt;w&gt;.&lt;size&gt;.txt</code> and <code>.json</code>.</li>
+    </ol>
+    <div class="prompt">
+      <div class="prompt-head">
+        <span>Prompt for a coding agent</span>
+        <button type="button" class="btn" id="copy-prompt">Copy</button>
+      </div>
+      <pre id="prompt-text">Loading…</pre>
+    </div>
+  </section>
+
+  <section id="log" class="log">
+    <div class="section-head">
+      <h2>Log</h2>
+      <p>Codes submitted here that beat the table, newest first.</p>
+    </div>
+    <ol class="log-list" id="log-list"></ol>
+  </section>
+</main>
+
+<footer>
+  <p>Bounds, labels and record codes come from
+    <a href="https://aeb.win.tue.nl/codes/Andw.html">Andries Brouwer's table</a> and the people it credits;
+    synced daily, last change <span id="synced">…</span>. New results here are reported back to the table.</p>
+  <p><a href="https://github.com/DenysPiven/constant-weight-codes">Source and data on GitHub</a></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
