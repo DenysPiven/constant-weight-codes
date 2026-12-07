@@ -259,6 +259,12 @@ footer p { max-width: 760px; margin: 0 0 8px; }
 .board .sbar span { display: block; height: 100%; background: var(--mine); }
 .board .num { font-size: 13px; }
 .board .meta { grid-column: 2 / -1; font-size: 13px; color: var(--ink-2); }
+.board .raises { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 4px; }
+.board .raise { font: 13px var(--mono); color: var(--ink-2); text-decoration: none; border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px; min-height: 32px; display: inline-flex; align-items: center; gap: 4px; }
+.board .raise b { color: var(--ink); font-weight: 600; }
+.board .raise em { color: var(--mine); font-style: normal; }
+.board .raise:hover, .board .raise:focus-visible { border-color: var(--mine); }
+.log-list .what a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 @media (max-width: 599px) {
   .board li { grid-template-columns: 28px minmax(0, 1fr); }
   .board .score { grid-column: 2; }

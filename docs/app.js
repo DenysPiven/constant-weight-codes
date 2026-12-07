@@ -282,9 +282,10 @@ function renderBoard() {
   const people = new Map();
   for (const r of state.records) {
     const id = r.github || r.author || 'unknown';
-    const p = people.get(id) || { id, name: r.author || r.github, github: r.github, link: r.link, cells: new Set(), words: 0, bits: 0, last: '' };
+    const p = people.get(id) || { id, name: r.author || r.github, github: r.github, link: r.link, cells: new Set(), items: [], words: 0, bits: 0, last: '' };
     const prev = r.previous || r.size;
     p.cells.add(key(r.n, r.d, Math.min(r.w, r.n - r.w)));
+    p.items.push({ n: r.n, d: r.d, w: r.w, size: r.size, prev });
     p.words += Math.max(0, r.size - prev);
     p.bits += Math.log2(r.size / prev);
     if ((r.date || '') > p.last) p.last = r.date || '';
@@ -302,7 +303,15 @@ function renderBoard() {
     h('span', { class: 'score' },
       h('span', { class: 'sbar' }, h('span', { style: `width:${Math.max(4, p.cells.size / top * 100)}%` })),
       h('span', { class: 'num', text: `${p.cells.size} ${p.cells.size === 1 ? 'raise' : 'raises'}` })),
-    h('span', { class: 'meta', text: `+${fmt(p.words)} ${p.words === 1 ? 'word' : 'words'} · ${p.bits < 0.01 ? p.bits.toPrecision(2) : p.bits.toFixed(3)} bits closed · last ${p.last}` }))));
+    h('span', { class: 'meta', text: `+${fmt(p.words)} ${p.words === 1 ? 'word' : 'words'} · ${p.bits < 0.01 ? p.bits.toPrecision(2) : p.bits.toFixed(3)} bits closed · last ${p.last}` }),
+    h('span', { class: 'raises' }, ...p.items.sort((a, b) => a.d - b.d || a.n - b.n || a.w - b.w).map(cellLink)))));
+}
+
+/* a link to a cell on the map: A(n,d,w) prev → size (+N) */
+function cellLink(r) {
+  const k = key(r.n, r.d, Math.min(r.w, r.n - r.w));
+  return h('a', { class: 'raise', href: `#A${r.n}-${r.d}-${r.w}`, onclick: e => { e.preventDefault(); openCell(k); $('#map').scrollIntoView({ behavior: 'smooth' }); } },
+    h('b', { text: `A(${r.n},${r.d},${r.w})` }), ` ${fmt(r.prev)} → ${fmt(r.size)} `, h('em', { text: `+${fmt(r.size - r.prev)}` }));
 }
 
 function renderLog() {
@@ -312,7 +321,7 @@ function renderLog() {
   fill(box, ...recs.map(r => {
     const c = state.byKey.get(key(r.n, r.d, Math.min(r.w, r.n - r.w)));
     return h('li', {}, h('span', { class: 'when', text: r.date }),
-      h('span', { class: 'what' }, `A(${r.n},${r.d},${r.w}) ≥ `, h('em', { text: fmt(r.size) }), r.previous ? ` (was ${fmt(r.previous)})` : c ? ` (table ${fmt(c.lo0)})` : ''),
+      h('span', { class: 'what' }, h('a', { href: `#A${r.n}-${r.d}-${r.w}`, onclick: e => { e.preventDefault(); openCell(key(r.n, r.d, Math.min(r.w, r.n - r.w))); $('#map').scrollIntoView({ behavior: 'smooth' }); }, text: `A(${r.n},${r.d},${r.w})` }), ' ≥ ', h('em', { text: fmt(r.size) }), r.previous ? ` (was ${fmt(r.previous)})` : c ? ` (table ${fmt(c.lo0)})` : ''),
       h('span', { class: 'how' }, `${r.author || ''}${r.github ? ` @${r.github}` : ''}. ${r.method || ''} `,
         h('a', { href: `${GH}/blob/main/${r.file}`, text: 'code' }), r.link ? [' · ', h('a', { href: r.link, text: 'source' })] : null));
   }));
