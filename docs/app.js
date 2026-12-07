@@ -32,7 +32,7 @@ async function load() {
     getJSON('data/table.json', { cells: [] }),
     getJSON('data/sources.json', { global: {}, by_d: {} }),
     getJSON('data/records.json', []),
-    fetch('data/AGENT_PROMPT.md').then(r => r.ok ? r.text() : '').catch(() => ''),
+    fetch(`https://raw.githubusercontent.com/${REPO}/main/AGENT_PROMPT.md`).then(r => r.ok ? r.text() : '').catch(() => ''),
   ]);
   state.sources = sources; state.records = records; state.prompt = prompt.trim();
   $('#synced').textContent = table.fetched || 'unknown';

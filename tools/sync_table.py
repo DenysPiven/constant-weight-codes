@@ -1,6 +1,6 @@
 """Fetch Andries Brouwer's table of bounds for binary constant weight codes and write
-data/table.json (every cell with its bounds, labels and record-code link) and
-data/sources.json (what each label means).
+docs/data/table.json (every cell with its bounds, labels and record-code link) and
+docs/data/sources.json (what each label means).
 
 Usage: python tools/sync_table.py [--html saved_page.html]
 """
@@ -112,13 +112,13 @@ def main():
     cells, sources = parse(fetch(src))
     if len(cells) < 500:
         sys.exit(f"parsed only {len(cells)} cells; page layout changed? nothing written")
-    path = os.path.join(ROOT, "data", "table.json")
+    path = os.path.join(ROOT, "docs", "data", "table.json")
     old = json.load(open(path)) if os.path.exists(path) else {}
     out = {"source": URL, "fetched": old.get("fetched"), "cells": cells}
     if old.get("cells") != cells or not old.get("fetched"):
         out["fetched"] = datetime.date.today().isoformat()
     json.dump(out, open(path, "w"), indent=0, ensure_ascii=False)
-    json.dump(sources, open(os.path.join(ROOT, "data", "sources.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(sources, open(os.path.join(ROOT, "docs", "data", "sources.json"), "w"), indent=1, ensure_ascii=False)
     open_cells = sum(c["lo"] < c["hi"] for c in cells)
     print(f"{len(cells)} cells, {open_cells} open, {len(sources['global'])} labels; fetched {out['fetched']}")
 

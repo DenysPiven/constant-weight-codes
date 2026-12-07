@@ -1,4 +1,5 @@
-# Once a day: re-read Brouwer's table, commit data/ if a bound changed, rebuild the site.
+# Once a day: re-read Brouwer's table and commit docs/data/ if a bound changed (the site
+# is served from docs/ on main, so the commit is the deploy).
 name: sync
 
 on:
@@ -8,7 +9,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   sync:
@@ -20,13 +20,10 @@ jobs:
           python-version: "3.12"
       - run: python tools/sync_table.py
       - name: Commit if the table changed
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet data; then echo "no change"; exit 0; fi
+          if git diff --quiet docs/data; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add docs/data
           git commit -m "Sync table from Brouwer's page"
           git push
-          gh workflow run pages.yml

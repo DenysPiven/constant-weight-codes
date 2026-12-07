@@ -1,7 +1,7 @@
 """Download the current record code of a cell from Brouwer's site and write it as hex words.
 
 Usage: python tools/fetch_code.py <n> <d> <w> [out.txt]
-Reads the link from data/table.json; handles the site's formats (hex, packed hex, 0/1 rows,
+Reads the link from docs/data/table.json; handles the site's formats (hex, packed hex, 0/1 rows,
 `$EXEC orbit` permutation generators, `$EXEC cycle`). The result is checked before writing.
 If this repository already holds a larger code for the cell (codes/), that one is used.
 """
@@ -23,7 +23,7 @@ def main():
     out = sys.argv[4] if len(sys.argv) > 4 else f"a{n}.{d}.{w}.start.txt"
     mine = sorted(glob.glob(os.path.join(ROOT, "codes", f"d{d}", f"a{n}.{d}.{w}.*.txt")),
                   key=lambda p: int(re.findall(r"\.(\d+)\.txt$", p)[0]))
-    cells = {(c["n"], c["d"], c["w"]): c for c in json.load(open(os.path.join(ROOT, "data", "table.json")))["cells"]}
+    cells = {(c["n"], c["d"], c["w"]): c for c in json.load(open(os.path.join(ROOT, "docs", "data", "table.json")))["cells"]}
     c = cells.get((n, d, w)) or cells.get((n, d, n - w))
     if c is None:
         sys.exit(f"A({n},{d},{w}) is not in the table")

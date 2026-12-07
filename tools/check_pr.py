@@ -38,7 +38,7 @@ def main():
             codes.append((path, *map(int, m.group(2, 3, 4, 5))))
     if not changes:
         problems.append("the pull request changes nothing")
-    table = {(c["n"], c["d"], c["w"]): c for c in json.load(open(os.path.join(ROOT, "data", "table.json")))["cells"]}
+    table = {(c["n"], c["d"], c["w"]): c for c in json.load(open(os.path.join(ROOT, "docs", "data", "table.json")))["cells"]}
     existing = [r for r in collect() if r["file"] not in {c[0] for c in codes}]
     for path, n, d, w, size in codes:
         cell = table.get((n, d, w)) or table.get((n, d, n - w))

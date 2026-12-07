@@ -23,6 +23,6 @@ jobs:
       - name: Use the base branch's checker, verifier and data
         run: |
           git fetch origin "${{ github.base_ref }}"
-          git checkout "origin/${{ github.base_ref }}" -- tools verify.py data
+          git checkout "origin/${{ github.base_ref }}" -- tools verify.py docs/data
       - name: Check the submitted codes
         run: python tools/check_pr.py "origin/${{ github.base_ref }}"

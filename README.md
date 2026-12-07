@@ -15,13 +15,13 @@ collects new codes that beat the lower bounds, each one checked by a program.
 
 | Path | What it is |
 |---|---|
-| `data/table.json` | every cell of Brouwer's table: n, d, w, lower and upper bound, source labels, link to the record code. Synced daily. |
-| `data/sources.json` | what each source label means (papers, emails, constructions) |
+| `docs/data/table.json` | every cell of Brouwer's table: n, d, w, lower and upper bound, source labels, link to the record code. Synced daily. |
+| `docs/data/sources.json` | what each source label means (papers, emails, constructions) |
 | `codes/` | new record codes submitted here, with who and how |
 | `verify.py` | checks a code: length, weight, distinct words, every pair at distance >= d |
 | `tools/` | table sync, record download (`fetch_code.py`), pull request check |
 | `search/` | baseline search tools in C and Python |
-| `site/` | the map (GitHub Pages) |
+| `docs/` | the map, served by GitHub Pages straight from this folder |
 | `AGENT_PROMPT.md` | a ready prompt to point a coding agent at an open cell |
 
 ## Take part

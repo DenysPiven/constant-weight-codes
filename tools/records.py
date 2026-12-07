@@ -1,4 +1,4 @@
-"""Collect the codes in codes/ into data/records.json (what the site shows as improvements).
+"""Collect the codes in codes/ into docs/data/records.json (what the site shows as improvements).
 
 Each record is a pair of files in codes/d<d>/:
     a<n>.<d>.<w>.<size>.txt    the code, one hex word per line
@@ -31,5 +31,5 @@ def collect(root=ROOT):
 
 if __name__ == "__main__":
     recs = collect()
-    json.dump(recs, open(os.path.join(ROOT, "data", "records.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(recs, open(os.path.join(ROOT, "docs", "data", "records.json"), "w"), indent=1, ensure_ascii=False)
     print(f"{len(recs)} records")

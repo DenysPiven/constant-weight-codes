@@ -1,8 +1,6 @@
 search/cwc
 search/mis2
-_site/
 work/
 *.start.txt
 __pycache__/
 .DS_Store
-data/records.json
