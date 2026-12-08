@@ -4,3 +4,5 @@ work/
 *.start.txt
 __pycache__/
 .DS_Store
+search/hunt
+search/vfy

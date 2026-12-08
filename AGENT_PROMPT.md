@@ -13,13 +13,17 @@ Work like this:
    Prefer cells nobody claimed in the last 7 days.
 3. Get the current record code:
        python tools/fetch_code.py <n> <d> <w> work/start.txt
-   If the cell has no downloadable code, build a start code yourself.
-4. Search for a larger code. The tools in search/ are a baseline:
-       search/cwc <n> <d> <w> work/start.txt 0 work/free.txt     # words that can be added
+   If the cell has no downloadable code, build a start code yourself. (macOS certificate
+   error: prefix the command with SSL_CERT_FILE=/etc/ssl/cert.pem.)
+4. Search for a larger code. The strongest tool here is the whole-space local search:
+       search/hunt <n> <d> <w> work/start.txt work/best.txt 3600 1
+   (iterated local search over every weight-w word at once; runs for the given seconds and
+   writes best.txt only when the code grows; rerun from best.txt with another seed to go on).
+   It needs about 6 bytes per word of the space, C(n,w); if that does not fit in memory, use
+   the baseline instead:
        python search/rr.py <n> <d> <w> work/start.txt work/best.txt 1 100000 work/rr 0.1 10
-   (ruin and recreate: drop part of the code, refill it from every compatible word, keep equal
-   or larger results). Better ideas are welcome: symmetry groups, linear code cosets, exact
-   solvers on subproblems.
+   On a big machine, run one hunt per core on different cells. Better ideas are welcome:
+   symmetry groups, linear code cosets, partition constructions for d=4, exact solvers.
 5. Verify. A result counts only when this prints OK:
        python verify.py work/best.txt <n> <d> <w>
    Never report a size that verify.py did not confirm.
