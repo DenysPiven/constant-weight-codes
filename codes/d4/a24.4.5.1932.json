@@ -1,0 +1,7 @@
+{
+  "author": "Masoud",
+  "github": "masoud-al",
+  "date": "2026-12-08",
+  "previous": 1930,
+  "method": "Twelve seeded whole-space iterated local-search workers used the 1,930-word repository code and a shared table of all distance-two neighbors. Workers used seeds 367\u2013378 and 145 seconds each, with direct conflict-count bucket sampling and ruin-and-repair moves. The 1,932-word candidate came from seed 375."
+}
