@@ -136,7 +136,12 @@ section { padding: 72px 16px; }
 .cell.empty { background: none; cursor: default; }
 .cell:hover:not(.empty) { transform: scale(1.08); z-index: 3; }
 .cell[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); z-index: 3; }
-.cell.mine { box-shadow: inset 0 0 0 2px var(--mine); }
+.cell.mine.ahead { background: var(--ink); color: var(--bg); box-shadow: inset 0 0 0 2px var(--mine); }
+.cell.mine.ahead .plus { color: var(--mine); opacity: 1; }
+.cell.mine.adopted { box-shadow: inset 0 0 0 3px var(--mine); }
+.cell .plus { position: absolute; left: 0; right: 0; bottom: 3px; font: 700 8px/1 var(--mono); opacity: .8; }
+.cell.mine { padding-bottom: 6px; }
+.cell.mine.ahead[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--mine), 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
 .cell.recent::after { content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--bg); }
 .cell.claimed::before { content: ""; position: absolute; bottom: 3px; left: 3px; width: 6px; height: 2px; background: var(--bg); }
 .cell.dim { opacity: .18; }

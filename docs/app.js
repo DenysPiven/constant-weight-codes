@@ -46,7 +46,8 @@ async function load() {
     const lo = rec ? Math.max(rec.size, c.lo) : c.lo;
     const open = lo < c.hi;
     const room = open ? Math.log2(c.hi / lo) : 0;
-    return { ...c, lo0: c.lo, lo, open, room, rec: rec && rec.size > c.lo ? rec : null };
+    const raised = rec && rec.size >= c.lo && rec.size > (rec.previous || 0) ? rec : null;
+    return { ...c, lo0: raised && rec.size === c.lo ? (rec.previous || c.lo) : c.lo, lo, open, room, rec: raised, ahead: !!raised && rec.size > c.lo };
   });
   for (const c of state.cells) state.byKey.set(key(c.n, c.d, c.w), c);
   loadClaims();
@@ -181,14 +182,14 @@ function renderGrid() {
       if (!c) { kids.push(h('div', { class: 'cell empty' })); continue; }
       const k = key(c.n, c.d, c.w);
       const dim = (state.filter === 'open' && !c.open) || (state.filter === 'mine' && !c.rec);
-      const cls = ['cell', c.open ? 'open' : 'exact', c.rec && 'mine', c.recent && 'recent', state.claims.has(k) && 'claimed', dim && 'dim'].filter(Boolean).join(' ');
+      const cls = ['cell', c.open ? 'open' : 'exact', c.rec && 'mine', c.rec && (c.ahead ? 'ahead' : 'adopted'), c.recent && 'recent', state.claims.has(k) && 'claimed', dim && 'dim'].filter(Boolean).join(' ');
       kids.push(h('button', {
-        class: cls, type: 'button', style: c.open ? `background:${colour(c)}` : null,
+        class: cls, type: 'button', style: c.open && !(c.rec && c.ahead) ? `background:${colour(c)}` : null,
         'aria-pressed': String(state.sel === k),
         'aria-label': `A(${c.n},${c.d},${c.w}) ${c.open ? `between ${c.lo} and ${c.hi}` : `= ${c.lo}`}`,
         title: `A(${c.n},${c.d},${c.w}) ${c.open ? `${fmt(c.lo)} – ${fmt(c.hi)}` : '= ' + fmt(c.lo)}`,
         onclick: () => openCell(k),
-      }, short(c.lo)));
+      }, short(c.lo), c.rec ? h('small', { class: 'plus', text: `+${short(c.rec.size - (c.rec.previous || c.lo0))}` }) : null));
     }
   }
   fill(g, ...kids);
@@ -198,7 +199,8 @@ function renderLegend() {
   fill($('#legend'), 
     h('li', {}, h('span', { class: 'ramp' }), 'little room → lots of room'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--exact)' }), 'settled: lower = upper'),
-    h('li', {}, h('span', { class: 'sw', style: 'background:var(--tight);box-shadow:inset 0 0 0 2px var(--mine)' }), 'improved in this repository'),
+    h('li', {}, h('span', { class: 'sw', style: 'background:var(--ink);box-shadow:inset 0 0 0 2px var(--mine)' }), 'raised here, ahead of the table'),
+    h('li', {}, h('span', { class: 'sw', style: 'background:var(--tight);box-shadow:inset 0 0 0 3px var(--mine)' }), 'raised here, now in the table'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--loose)' }, h('i', { style: 'position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--bg)' })), 'changed in the table recently'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--loose)' }, h('i', { style: 'position:absolute;bottom:3px;left:3px;width:6px;height:2px;background:var(--bg)' })), 'claimed by someone'),
   );
@@ -242,7 +244,7 @@ function renderDetail(k) {
         h('span', {}, h('small', { text: 'upper bound' }), fmt(c.hi))),
       track,
       h('p', { class: 'range-note', text: c.open
-        ? `The upper bound is ${(c.hi / c.lo).toFixed(2)}× the lower bound (${c.room.toFixed(2)} bits of room).` + (c.rec ? ` Raised here from ${fmt(c.lo0)}.` : '')
+        ? `The upper bound is ${(c.hi / c.lo).toFixed(2)}× the lower bound (${c.room.toFixed(2)} bits of room).` + (c.rec ? (c.ahead ? ` Raised here from ${fmt(c.lo0)}; the table does not have it yet.` : ` Raised here first (from ${fmt(c.lo0)}); the table has it now.`) : '')
         : 'Bounds meet: this value is known exactly.' })),
     h('dl', { class: 'facts' },
       h('dt', { text: 'Words of weight w' }), h('dd', { class: 'num', text: fmt(binom(c.n, c.w)) }),

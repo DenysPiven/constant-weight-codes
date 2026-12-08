@@ -310,6 +310,20 @@
  {
   "n": 28,
   "d": 8,
+  "w": 11,
+  "size": 3838,
+  "previous": 3832,
+  "file": "codes/d8/a28.8.11.3838.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-08",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1369); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1369",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 28,
+  "d": 8,
   "w": 14,
   "size": 6398,
   "previous": 6392,
