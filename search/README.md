@@ -16,3 +16,17 @@ Build with `make` in the repository root.
 
 These are a baseline. They work best on large codes built by structured constructions, which
 often leave room; deep local optima (codes already polished by local search) need new ideas.
+
+## Whole-space engine (stronger)
+
+- `hunt n d w code.txt out.txt seconds seed`: the same iterated local search, but over the whole
+  space of weight-w words at once. The conflict graph is never stored: one conflict counter per
+  word of the space (indexed by its combinatorial rank) and the neighbours of a word are generated
+  on the fly (swap up to d/2-1 ones with zeros). Moves: free insertions, (1,2)-swaps and forced
+  insertion of a word with one or two conflicts found next to a random code word, with undo.
+  Needs about 6 bytes per word of the space (C(n,w)). On A(26,6,11) it went from 12548 to 12668 in
+  one minute; one overnight run over the whole table raised 15 cells.
+- `vfy n d w code.txt`: checks a code by looking up every conflict neighbour of every word in a
+  hash set (all pairs for small codes).
+
+Build: `cc -O3 -march=native -o hunt hunt.c` and `cc -O3 -march=native -o vfy vfy.c`.

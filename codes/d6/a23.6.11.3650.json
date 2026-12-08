@@ -1,0 +1,7 @@
+{
+ "author": "Denys Piven",
+ "github": "DenysPiven",
+ "date": "2026-12-08",
+ "method": "Iterated local search (Andrade-Resende-Werneck moves: free insertions, (1,2)-swaps, forced insertions of words with 1-2 conflicts) over the whole space of weight-w words, with one conflict counter per word and neighbours generated on the fly (search/hunt.c in this repository). Started from the best public code for the cell and run in 2-5 minute slices during one overnight run over the whole table; checked by two independent checkers.",
+ "previous": 3649
+}
