@@ -250,7 +250,7 @@ function renderDetail(k) {
     src('Lower bound', c.lsrc, c.n <= 28 ? 'unmarked: BSSS (1990)' : 'unmarked'),
     src('Upper bound', c.usrc, c.n <= 28 ? 'unmarked: AVZ (2000)' : 'unmarked'),
     c.rec ? h('div', { class: 'src' }, h('div', {}, 'This repository: ', h('b', { text: fmt(c.rec.size) })),
-      h('p', {}, `${c.rec.author || c.rec.github} · ${c.rec.date} · `, h('a', { href: `${GH}/blob/main/${c.rec.file}`, text: 'code' })),
+      h('p', {}, who(c.rec), ` · ${c.rec.date} · `, h('a', { href: `${GH}/blob/main/${c.rec.file}`, text: 'code' }), c.rec.link ? [' · ', h('a', { href: c.rec.link, text: 'source' })] : null),
       c.rec.method ? h('p', { text: c.rec.method }) : null) : null,
     claims.length ? h('p', { class: 'claims' }, 'Claimed: ', ...claims.map((x, i) => [i ? ', ' : '', h('a', { href: x.url, text: `@${x.user}` }), ` (${x.date})`])) : null,
     h('div', { class: 'actions' },
@@ -307,6 +307,13 @@ function renderBoard() {
     h('span', { class: 'raises' }, ...p.items.sort((a, b) => a.d - b.d || a.n - b.n || a.w - b.w).map(cellLink)))));
 }
 
+/* author name, linked to their GitHub profile (or their own page when there is no handle) */
+function who(r) {
+  const name = r.author || r.github || 'unknown';
+  if (r.github) return h('a', { href: `https://github.com/${r.github}`, text: name, title: `@${r.github} on GitHub` });
+  return r.link ? h('a', { href: r.link, text: name }) : h('span', { text: name });
+}
+
 /* a link to a cell on the map: A(n,d,w) prev → size (+N) */
 function cellLink(r) {
   const k = key(r.n, r.d, Math.min(r.w, r.n - r.w));
@@ -322,7 +329,7 @@ function renderLog() {
     const c = state.byKey.get(key(r.n, r.d, Math.min(r.w, r.n - r.w)));
     return h('li', {}, h('span', { class: 'when', text: r.date }),
       h('span', { class: 'what' }, h('a', { href: `#A${r.n}-${r.d}-${r.w}`, onclick: e => { e.preventDefault(); openCell(key(r.n, r.d, Math.min(r.w, r.n - r.w))); $('#map').scrollIntoView({ behavior: 'smooth' }); }, text: `A(${r.n},${r.d},${r.w})` }), ' ≥ ', h('em', { text: fmt(r.size) }), r.previous ? ` (was ${fmt(r.previous)})` : c ? ` (table ${fmt(c.lo0)})` : ''),
-      h('span', { class: 'how' }, `${r.author || ''}${r.github ? ` @${r.github}` : ''}. ${r.method || ''} `,
+      h('span', { class: 'how' }, who(r), `. ${r.method || ''} `,
         h('a', { href: `${GH}/blob/main/${r.file}`, text: 'code' }), r.link ? [' · ', h('a', { href: r.link, text: 'source' })] : null));
   }));
 }
