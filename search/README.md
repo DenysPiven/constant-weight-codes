@@ -34,6 +34,8 @@ often leave room; deep local optima (codes already polished by local search) nee
   neighbour cache is used only when it fits in `CACHE_GB` (default 4). `SNAP=prefix` writes plateau
   snapshots for a later exact repair. On A(25,6,11), three minutes from the 8734-word code:
   `hunt` stays at 8734, `hunt3` reaches 8741 to 8747. For d=4 both stop at the same sizes.
+  Words are 64 bits wide, so it also covers the lists for longer codes (n up to 64, C(n,w) below
+  2^32): one minute on A(40,4,5) went from 17495 to 17500.
 - `vfy n d w code.txt`: checks a code by looking up every conflict neighbour of every word in a
   hash set (all pairs for small codes).
 

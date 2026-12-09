@@ -154,6 +154,20 @@
   "added_by": ""
  },
  {
+  "n": 40,
+  "d": 4,
+  "w": 5,
+  "size": 17500,
+  "previous": 17495,
+  "file": "codes/d4/a40.4.5.17500.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-10",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), one minute from the table's 17495-word code; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
   "n": 23,
   "d": 6,
   "w": 11,

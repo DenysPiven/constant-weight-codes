@@ -51,5 +51,5 @@ cells (source label `J`).
 The map also covers the table's separate lists for longer codes of one fixed weight (for example
 A(n,8,5) up to n = 64 and A(n,14,8) up to n = 76); in `table.json` these cells carry `"long": true`.
 Where such a list gives only an upper bound for a length, the lower bound of the previous length
-is used (source label `mono`). The search tools in `search/` take words of at most 32 bits, so
-they do not reach these cells yet; `verify.py` and `tools/fetch_code.py` do.
+is used (source label `mono`). Of the search tools, `search/hunt3` takes words of up to 64 bits and reaches
+these cells; the older ones stop at 32 bits.
