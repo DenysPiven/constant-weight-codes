@@ -1,0 +1,7 @@
+{
+  "author": "Masoud",
+  "github": "masoud-al",
+  "date": "2026-12-08",
+  "method": "Started from a25.4.6.7951.txt and ran a modified search/hunt for 150 seconds with seed 73. The search cached distance-two neighborhoods, sampled candidates from buckets with one to three conflicts, and used forced insertions, free insertions, and (1,2)-swaps.",
+  "previous": 7951
+}
