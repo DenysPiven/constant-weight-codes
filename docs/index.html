@@ -56,7 +56,7 @@
     <div class="section-head">
       <h2>The map</h2>
       <p>One grid per minimum distance <i>d</i>: rows are lengths <i>n</i>, columns are weights <i>w</i>.
-        Under each grid, the table's separate lists for longer codes of one fixed weight.
+        Past the main table the grid continues with the lists for longer codes, which cover only some weights.
         Colour shows how much room is left between the bounds. Pick a cell.</p>
     </div>
     <div class="overview" id="overview" aria-label="All distances at a glance"></div>
@@ -77,8 +77,6 @@
     <div class="map-body">
       <div class="grid-wrap" id="grid-wrap">
         <div class="grid" id="grid"></div>
-        <p class="grid-cap" id="long-cap" hidden></p>
-        <div class="grid" id="grid-long" hidden></div>
       </div>
       <aside class="detail" id="detail" aria-live="polite">
         <div class="detail-empty">

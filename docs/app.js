@@ -143,11 +143,16 @@ const cellsOf = d => state.cells.filter(c => c.d === d);
 function renderOverview() {
   const box = $('#overview'); fill(box, );
   for (const d of ds()) {
-    const cs = cellsOf(d), main = cs.filter(c => !c.long), ns = main.map(c => c.n), ws = main.map(c => c.w);
-    const n0 = Math.min(...ns), n1 = Math.max(...ns), w0 = Math.min(...ws), w1 = Math.max(...ws), s = 6;
+    const cs = cellsOf(d), ns = cs.map(c => c.n), ws = cs.map(c => c.w);
+    const n0 = Math.min(...ns), n1 = Math.max(...ns), w0 = Math.min(...ws), w1 = Math.max(Math.floor(n1 / 2), ...ws), s = 4;
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('width', (w1 - w0 + 1) * s); svg.setAttribute('height', (n1 - n0 + 1) * s); svg.setAttribute('aria-hidden', 'true');
-    for (const c of main) {
+    const have = new Set(cs.map(c => c.n * 100 + c.w));
+    let voids = '';
+    for (let n = n0; n <= n1; n++) for (let w = w0; 2 * w <= n; w++) if (!have.has(n * 100 + w)) voids += `M${(w - w0) * s} ${(n - n0) * s}h${s - 1}v${s - 1}h${1 - s}z`;
+    const vp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    vp.setAttribute('d', voids); vp.setAttribute('style', 'fill:var(--line);opacity:.55'); svg.append(vp);
+    for (const c of cs) {
       const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
       r.setAttribute('x', (c.w - w0) * s); r.setAttribute('y', (c.n - n0) * s); r.setAttribute('width', s - 1); r.setAttribute('height', s - 1);
       r.setAttribute('style', `fill:${c.rec ? 'var(--mine)' : c.open ? colour(c) : 'var(--exact)'}`);
@@ -182,42 +187,33 @@ function cellButton(c) {
 }
 
 function renderGrid() {
-  const all = cellsOf(state.d), cs = all.filter(c => !c.long), long = all.filter(c => c.long);
-  const uniq = (xs) => [...new Set(xs)].sort((a, b) => a - b);
-  const ns = uniq(cs.map(c => c.n)), ws = uniq(cs.map(c => c.w));
+  const cs = cellsOf(state.d), d = state.d;
+  const nMain = Math.max(...cs.filter(c => !c.long).map(c => c.n));
+  const n0 = Math.min(...cs.map(c => c.n)), n1 = Math.max(...cs.map(c => c.n));
+  const w0 = Math.min(...cs.map(c => c.w)), w1 = Math.max(Math.floor(n1 / 2), ...cs.map(c => c.w));
+  const ws = Array.from({ length: w1 - w0 + 1 }, (_, i) => w0 + i);
   const g = $('#grid');
   g.style.gridTemplateColumns = `34px repeat(${ws.length}, var(--cell))`;
   const kids = [h('div', { class: 'corner', text: 'n\\w' }), ...ws.map(w => h('div', { class: 'gh', text: w }))];
-  for (const n of ns) {
-    kids.push(h('div', { class: 'gh row', text: n }));
+  for (let n = n0; n <= n1; n++) {
+    const lng = n > nMain;
+    if (n === nMain + 1) kids.push(h('div', { class: 'gsep' }, h('span', { text: `Longer codes: the table lists only some weights. Hatched cells are not tabulated.` })));
+    kids.push(h('div', { class: 'gh row' + (lng ? ' lng' : ''), text: n }));
     for (const w of ws) {
-      const c = state.byKey.get(key(n, state.d, w));
-      kids.push(c && !c.long ? cellButton(c) : h('div', { class: 'cell empty' }));
+      const c = state.byKey.get(key(n, d, w));
+      if (c) { const b = cellButton(c); if (lng) b.classList.add('lng'); kids.push(b); }
+      else if (2 * w <= n) kids.push(h('div', { class: 'cell void' + (lng ? ' lng' : ''), title: `A(${n},${d},${w}) is not in the table` }));
+      else kids.push(h('div', { class: 'cell empty' + (lng ? ' lng' : '') }));
     }
   }
   fill(g, ...kids);
-  // longer codes, one row per weight: lengths run across
-  const lg = $('#grid-long'), cap = $('#long-cap');
-  cap.hidden = lg.hidden = !long.length;
-  if (!long.length) { fill(lg); return; }
-  const lns = uniq(long.map(c => c.n)), lws = uniq(long.map(c => c.w));
-  cap.textContent = `Longer codes, n = ${lns[0]} to ${lns[lns.length - 1]}: one row per weight, ${long.filter(c => c.open).length} of ${long.length} open`;
-  lg.style.gridTemplateColumns = `34px repeat(${lns.length}, var(--cell))`;
-  const lk = [h('div', { class: 'corner', text: 'w\\n' }), ...lns.map(n => h('div', { class: 'gh', text: n }))];
-  for (const w of lws) {
-    lk.push(h('div', { class: 'gh row', text: w }));
-    for (const n of lns) {
-      const c = state.byKey.get(key(n, state.d, w));
-      lk.push(c && c.long ? cellButton(c) : h('div', { class: 'cell empty' }));
-    }
-  }
-  fill(lg, ...lk);
 }
 
 function renderLegend() {
   fill($('#legend'), 
     h('li', {}, h('span', { class: 'ramp' }), 'little room → lots of room'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--exact)' }), 'settled: lower = upper'),
+    h('li', {}, h('span', { class: 'sw void' }), 'not in the table'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--ink);box-shadow:inset 0 0 0 2px var(--mine)' }), 'raised here, ahead of the table'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--tight);box-shadow:inset 0 0 0 3px var(--mine)' }), 'raised here, now in the table'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--loose)' }, h('i', { style: 'position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--bg)' })), 'changed in the table recently'),
