@@ -65,6 +65,10 @@
         <label class="find"><span class="sr">Find a cell</span>
           <input id="find" type="search" inputmode="numeric" placeholder="n d w, e.g. 26 6 11" autocomplete="off">
         </label>
+        <div class="seg zoom" role="group" aria-label="Cell size">
+          <button type="button" id="zoom-out" aria-label="Smaller cells">−</button>
+          <button type="button" id="zoom-in" aria-label="Larger cells, with numbers">+</button>
+        </div>
         <div class="seg" role="group" aria-label="Show">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="open" aria-pressed="false">Open</button>

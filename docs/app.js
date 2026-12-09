@@ -20,7 +20,12 @@ const short = n => n < 10000 ? String(n) : n < 100000 ? (n / 1000).toFixed(1) + 
 const key = (n, d, w) => `${n}.${d}.${w}`;
 function binom(n, k) { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
 
-const state = { d: 6, filter: 'all', sel: null, cells: [], byKey: new Map(), sources: { global: {}, by_d: {} }, records: [], claims: new Map(), prompt: '' };
+const ZOOMS = [12, 18, 30, null];  // cell size in px; null = full size with numbers
+function startZoom() {
+  try { const z = Number(localStorage.getItem('cwc-zoom')); if (localStorage.getItem('cwc-zoom') != null && z >= 0 && z < ZOOMS.length) return z; } catch {}
+  return matchMedia('(pointer: coarse)').matches ? 1 : 0;
+}
+const state = { zoom: startZoom(), d: 6, filter: 'all', sel: null, cells: [], byKey: new Map(), sources: { global: {}, by_d: {} }, records: [], claims: new Map(), prompt: '' };
 
 async function getJSON(url, fallback) {
   try { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw 0; return await r.json(); } catch { return fallback; }
@@ -193,7 +198,11 @@ function renderGrid() {
   const w0 = Math.min(...cs.map(c => c.w)), w1 = Math.max(Math.floor(n1 / 2), ...cs.map(c => c.w));
   const ws = Array.from({ length: w1 - w0 + 1 }, (_, i) => w0 + i);
   const g = $('#grid');
-  g.style.gridTemplateColumns = `34px repeat(${ws.length}, var(--cell))`;
+  const z = ZOOMS[state.zoom];
+  if (z) g.style.setProperty('--cell', z + 'px'); else g.style.removeProperty('--cell');
+  g.dataset.zoom = state.zoom;
+  g.style.gridTemplateColumns = `var(--rowh) repeat(${ws.length}, var(--cell))`;
+  $('#zoom-out').disabled = state.zoom === 0; $('#zoom-in').disabled = state.zoom === ZOOMS.length - 1;
   const kids = [h('div', { class: 'corner', text: 'n\\w' }), ...ws.map(w => h('div', { class: 'gh', text: w }))];
   for (let n = n0; n <= n1; n++) {
     const lng = n > nMain;
@@ -361,6 +370,12 @@ function wire() {
     document.querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     renderGrid();
   });
+  const zoom = by => () => {
+    state.zoom = Math.max(0, Math.min(ZOOMS.length - 1, state.zoom + by));
+    try { localStorage.setItem('cwc-zoom', state.zoom); } catch {}
+    renderGrid();
+  };
+  $('#zoom-out').addEventListener('click', zoom(-1)); $('#zoom-in').addEventListener('click', zoom(1));
   $('#find').addEventListener('keydown', e => {
     if (e.key !== 'Enter') return;
     const m = e.target.value.match(/\d+/g); if (!m || m.length < 3) return;
