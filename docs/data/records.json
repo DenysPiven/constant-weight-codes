@@ -614,5 +614,19 @@
   "method": "Local search starting from a 642-word A(32,12,15) code, published on the linked page (also announced on X: https://x.com/nimorotem/status/2129325667242447184). Added here with a link to the original; verified with verify.py.",
   "link": "https://rotem.ai/public/a32-12-15-643/",
   "added_by": "DenysPiven"
+ },
+ {
+  "n": 30,
+  "d": 14,
+  "w": 14,
+  "size": 62,
+  "previous": 58,
+  "file": "codes/d14/a30.14.14.62.txt",
+  "author": "Rafael Portugal Porto",
+  "github": "",
+  "date": "2026-12-08",
+  "method": "Emailed to A. E. Brouwer (2026-12-08, two codes); label Por. The table cell reads 60, but the linked code file (a30.14.14.62H) has 62 words with minimum distance 14. Code downloaded from the table and verified with verify.py.",
+  "link": "https://aeb.win.tue.nl/codes/cwc/d14/a30.14.14.62H",
+  "added_by": "DenysPiven"
  }
 ]
