@@ -84,6 +84,20 @@
   "added_by": ""
  },
  {
+  "n": 24,
+  "d": 4,
+  "w": 5,
+  "size": 1932,
+  "previous": 1930,
+  "file": "codes/d4/a24.4.5.1932.txt",
+  "author": "Masoud",
+  "github": "masoud-al",
+  "date": "2026-12-09",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1395); started from the 1930-word code on this site, the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1395",
+  "added_by": "DenysPiven"
+ },
+ {
   "n": 25,
   "d": 4,
   "w": 6,
@@ -110,6 +124,20 @@
   "method": "Iterated local search (Andrade-Resende-Werneck moves: free insertions, (1,2)-swaps, forced insertions of words with 1-2 conflicts) over the whole space of weight-w words, with one conflict counter per word and neighbours generated on the fly (search/hunt.c in this repository). Started from the best public code for the cell and run in 2-5 minute slices during one overnight run over the whole table; checked by two independent checkers.",
   "link": "",
   "added_by": ""
+ },
+ {
+  "n": 25,
+  "d": 4,
+  "w": 6,
+  "size": 7954,
+  "previous": 7951,
+  "file": "codes/d4/a25.4.6.7954.txt",
+  "author": "Masoud",
+  "github": "masoud-al",
+  "date": "2026-12-09",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1394); started from the 7951-word code on this site, the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1394",
+  "added_by": "DenysPiven"
  },
  {
   "n": 28,
@@ -222,6 +250,20 @@
   "method": "Iterated local search (Andrade-Resende-Werneck moves: free insertions, (1,2)-swaps, forced insertions of words with 1-2 conflicts) over the whole space of weight-w words, with one conflict counter per word and neighbours generated on the fly (search/hunt.c in this repository). Started from the best public code for the cell and run in 2-5 minute slices during one overnight run over the whole table; checked by two independent checkers.",
   "link": "",
   "added_by": ""
+ },
+ {
+  "n": 26,
+  "d": 6,
+  "w": 11,
+  "size": 12724,
+  "previous": 12723,
+  "file": "codes/d6/a26.6.11.12724.txt",
+  "author": "Masoud",
+  "github": "masoud-al",
+  "date": "2026-12-09",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1396); started from the 12723-word code on this site, the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1396",
+  "added_by": "DenysPiven"
  },
  {
   "n": 26,
