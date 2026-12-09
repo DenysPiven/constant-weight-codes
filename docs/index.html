@@ -20,7 +20,6 @@
   <a class="mark" href="#top" aria-label="Constant Weight Codes, top">A<span>(n,d,w)</span></a>
   <nav aria-label="Sections">
     <a href="#map">Map</a>
-    <a href="#targets">Targets</a>
     <a href="#people">People</a>
     <a href="#join">Join</a>
     <a href="#log">Log</a>
@@ -86,20 +85,6 @@
     </div>
   </section>
 
-  <section id="targets" class="targets">
-    <div class="section-head">
-      <h2>Targets</h2>
-      <p>Open cells with a downloadable record code, sorted by how much room the bounds leave.
-        Recent activity in the table is marked; a claimed cell has someone working on it.</p>
-    </div>
-    <div class="target-tools seg" role="group" aria-label="Sort targets">
-      <button type="button" data-sort="room" aria-pressed="true">Most room</button>
-      <button type="button" data-sort="recent" aria-pressed="false">Recently moved</button>
-      <button type="button" data-sort="small" aria-pressed="false">Smallest codes</button>
-    </div>
-    <ol class="target-list" id="target-list"></ol>
-  </section>
-
   <section id="people" class="people">
     <div class="section-head">
       <h2>People</h2>
@@ -139,6 +124,7 @@
       <p>Codes submitted here that beat the table, newest first.</p>
     </div>
     <ol class="log-list" id="log-list"></ol>
+    <button type="button" class="btn" id="log-more" hidden></button>
   </section>
 </main>
 

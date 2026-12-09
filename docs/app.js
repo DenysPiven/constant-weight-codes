@@ -20,7 +20,7 @@ const short = n => n < 10000 ? String(n) : n < 100000 ? (n / 1000).toFixed(1) + 
 const key = (n, d, w) => `${n}.${d}.${w}`;
 function binom(n, k) { let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
 
-const state = { d: 6, filter: 'all', sort: 'room', sel: null, cells: [], byKey: new Map(), sources: { global: {}, by_d: {} }, records: [], claims: new Map(), prompt: '' };
+const state = { d: 6, filter: 'all', sel: null, cells: [], byKey: new Map(), sources: { global: {}, by_d: {} }, records: [], claims: new Map(), prompt: '' };
 
 async function getJSON(url, fallback) {
   try { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw 0; return await r.json(); } catch { return fallback; }
@@ -68,7 +68,7 @@ async function loadClaims() {
     if (!state.claims.has(k)) state.claims.set(k, []);
     state.claims.get(k).push({ user: i.user?.login, url: i.html_url, date: (i.created_at || '').slice(0, 10) });
   }
-  if (state.claims.size) { renderGrid(); renderTargets(); if (state.sel) renderDetail(state.sel); }
+  if (state.claims.size) { renderGrid(); if (state.sel) renderDetail(state.sel); }
 }
 
 /* ---------- colour ---------- */
@@ -278,23 +278,7 @@ function renderDetail(k) {
   );
 }
 
-/* ---------- targets & log ---------- */
-function renderTargets() {
-  let list = state.cells.filter(c => c.open && c.link);
-  if (state.sort === 'room') list.sort((a, b) => b.room - a.room);
-  if (state.sort === 'recent') list.sort((a, b) => (b.recent - a.recent) || b.room - a.room);
-  if (state.sort === 'small') list.sort((a, b) => a.lo - b.lo);
-  fill($('#target-list'), ...list.slice(0, 36).map(c => {
-    const k = key(c.n, c.d, c.w), claimed = state.claims.has(k);
-    const flags = [c.recent && h('span', { class: 'hot', text: 'moved recently' }), claimed && 'claimed', c.rec && 'improved here'].filter(Boolean);
-    return h('li', {}, h('button', { type: 'button', onclick: () => { openCell(k); $('#map').scrollIntoView({ behavior: 'smooth' }); } },
-      h('span', { class: 'tname', text: `A(${c.n},${c.d},${c.w})` }),
-      h('span', { class: 'tbar' }, h('span', { style: `width:${c.lo / c.hi * 100}%;background:${colour(c)}` })),
-      h('span', { class: 'tval', text: `${short(c.lo)} – ${short(c.hi)}` }),
-      flags.length ? h('span', { class: 'tflags' }, ...flags.flatMap((f, i) => i ? [' · ', f] : [f])) : null));
-  }));
-}
-
+/* ---------- people & log ---------- */
 function renderBoard() {
   const people = new Map();
   for (const r of state.records) {
@@ -338,17 +322,21 @@ function cellLink(r) {
     h('b', { text: `A(${r.n},${r.d},${r.w})` }), ` ${fmt(r.prev)} → ${fmt(r.size)} `, h('em', { text: `+${fmt(r.size - r.prev)}` }));
 }
 
-function renderLog() {
-  const recs = [...state.records].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  const box = $('#log-list');
-  if (!recs.length) { fill(box, h('li', { class: 'log-empty' }, 'No new records yet. The first one will appear here.')); return; }
-  fill(box, ...recs.map(r => {
-    const c = state.byKey.get(key(r.n, r.d, Math.min(r.w, r.n - r.w)));
+function renderLog(all = false) {
+  const recs = [...state.records].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.d - a.d || b.n - a.n);
+  const box = $('#log-list'), more = $('#log-more'), FIRST = 8;
+  if (!recs.length) { fill(box, h('li', { class: 'log-empty' }, 'No new records yet. The first one will appear here.')); more.hidden = true; return; }
+  fill(box, ...(all ? recs : recs.slice(0, FIRST)).map(r => {
+    const k = key(r.n, r.d, Math.min(r.w, r.n - r.w)), c = state.byKey.get(k), prev = r.previous || (c ? c.lo0 : 0);
     return h('li', {}, h('span', { class: 'when', text: r.date }),
-      h('span', { class: 'what' }, h('a', { href: `#A${r.n}-${r.d}-${r.w}`, onclick: e => { e.preventDefault(); openCell(key(r.n, r.d, Math.min(r.w, r.n - r.w))); $('#map').scrollIntoView({ behavior: 'smooth' }); }, text: `A(${r.n},${r.d},${r.w})` }), ' ≥ ', h('em', { text: fmt(r.size) }), r.previous ? ` (was ${fmt(r.previous)})` : c ? ` (table ${fmt(c.lo0)})` : ''),
-      h('span', { class: 'how' }, who(r), `. ${r.method || ''} `,
-        h('a', { href: `${GH}/blob/main/${r.file}`, text: 'code' }), r.link ? [' · ', h('a', { href: r.link, text: 'source' })] : null));
+      h('a', { class: 'what', href: `#A${r.n}-${r.d}-${r.w}`, onclick: e => { e.preventDefault(); openCell(k); $('#map').scrollIntoView({ behavior: 'smooth' }); } },
+        `A(${r.n},${r.d},${r.w}) ≥ `, h('em', { text: fmt(r.size) }), prev ? h('small', { text: ` +${fmt(r.size - prev)}` }) : null),
+      h('span', { class: 'by' }, who(r)),
+      h('span', { class: 'links' }, h('a', { href: `${GH}/blob/main/${r.file}`, text: 'code' }), r.link ? [' · ', h('a', { href: r.link, text: 'source' })] : null));
   }));
+  more.hidden = all || recs.length <= FIRST;
+  more.textContent = `Show all ${recs.length}`;
+  more.onclick = () => renderLog(true);
 }
 
 /* ---------- misc ---------- */
@@ -373,11 +361,6 @@ function wire() {
     document.querySelectorAll('[data-filter]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     renderGrid();
   });
-  for (const b of document.querySelectorAll('[data-sort]')) b.addEventListener('click', () => {
-    state.sort = b.dataset.sort;
-    document.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    renderTargets();
-  });
   $('#find').addEventListener('keydown', e => {
     if (e.key !== 'Enter') return;
     const m = e.target.value.match(/\d+/g); if (!m || m.length < 3) return;
@@ -396,7 +379,7 @@ function fromHash() {
 
 theme(); lattice(); wire();
 load().then(() => {
-  renderStats(); renderLegend(); renderTabs(); renderOverview(); renderGrid(); renderTargets(); renderBoard(); renderLog();
+  renderStats(); renderLegend(); renderTabs(); renderOverview(); renderGrid(); renderBoard(); renderLog();
   $('#prompt-text').textContent = state.prompt || 'See AGENT_PROMPT.md in the repository.';
   fromHash();
 });
