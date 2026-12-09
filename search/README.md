@@ -26,7 +26,15 @@ often leave room; deep local optima (codes already polished by local search) nee
   insertion of a word with one or two conflicts found next to a random code word, with undo.
   Needs about 6 bytes per word of the space (C(n,w)). On A(26,6,11) it went from 12548 to 12668 in
   one minute; one overnight run over the whole table raised 15 cells.
+- `hunt3 n d w code.txt out.txt seconds seed [profile]`: `hunt` with candidate buckets. Every word
+  outside the code with 1 to 6 conflicts sits in a bucket by its conflict count, and a forced
+  insertion draws from the cheapest non-empty bucket over the whole space instead of probing next
+  to a random code word. The bucket idea comes from Masoud's `hunt_cached_buckets.c`; here it works
+  without the full adjacency table, so memory stays at about 10 bytes per word of the space. A
+  neighbour cache is used only when it fits in `CACHE_GB` (default 4). `SNAP=prefix` writes plateau
+  snapshots for a later exact repair. On A(25,6,11), three minutes from the 8734-word code:
+  `hunt` stays at 8734, `hunt3` reaches 8741 to 8747. For d=4 both stop at the same sizes.
 - `vfy n d w code.txt`: checks a code by looking up every conflict neighbour of every word in a
   hash set (all pairs for small codes).
 
-Build: `cc -O3 -march=native -o hunt hunt.c` and `cc -O3 -march=native -o vfy vfy.c`.
+Build: `cc -O3 -march=native -o hunt hunt.c`, `cc -O3 -march=native -o hunt3 hunt3.c` and `cc -O3 -march=native -o vfy vfy.c`.
