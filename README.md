@@ -44,5 +44,12 @@ the original page. New bounds found here are reported to the table's maintainer.
 Codes first published elsewhere (other repositories, papers, posts) are added to `codes/` with
 their author, date and a link to the original publication, after `verify.py` confirms them.
 
-For d=4 Brouwer's table lists lower bounds only. Where it marks no optimum, the map shows the
-iterated Johnson bound computed from smaller cells (source label `J`).
+Where Brouwer's table lists lower bounds only (the d=4 table, A(n,4,5), A(n,8,8), A(n,12,12),
+A(n,14,14)) and marks no optimum, the map shows the iterated Johnson bound computed from smaller
+cells (source label `J`).
+
+The map also covers the table's separate lists for longer codes of one fixed weight (for example
+A(n,8,5) up to n = 64 and A(n,14,8) up to n = 76); in `table.json` these cells carry `"long": true`.
+Where such a list gives only an upper bound for a length, the lower bound of the previous length
+is used (source label `mono`). The search tools in `search/` take words of at most 32 bits, so
+they do not reach these cells yet; `verify.py` and `tools/fetch_code.py` do.

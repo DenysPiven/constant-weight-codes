@@ -91,28 +91,47 @@
    "p": "using partitions, see [BSSS] and here. Most of these bounds are from the Brouwer-Etzion paper.",
    "S": "The Steiner systems S(5,6,36) and S(5,6,48) yield A(36,4,6) = 62832 and A(48,4,6) = 285384 with derived designs showing A(35,4,5) = 10472, A(35,4,6) = 52360, A(47,4,5) = 35673, A(47,4,6) = 249711.",
    "g": "A(31,4,5) ≥ 6138 and A(32,4,5) ≥ 6758 use ASL(1,31) of order 465.",
-   "J": "Johnson bound computed by this repository from smaller cells (Brouwer's d=4 table lists lower bounds only)."
+   "mono": "A(n,d,w) >= A(n-1,d,w): the table gives only an upper bound for this length.",
+   "J": "Johnson bound computed by this repository from smaller cells (the table lists lower bounds only for this cell)."
   },
   "6": {
    "G": "from the Golay code.",
    "t": "using the Nordstrom-Robinson code (really, the Golay code), possibly with tails.",
    "gs": "using the Graham-Sloane construction and an S2 set (B2 sequence, modified modular Golomb ruler), that is, a subset of an abelian group where all sums of two (distinct) elements are different. One divides all words of weight w into M classes, each of min dist at least 6. This means that A(n,d,w) ≥ (n choose w)/M where, for d = 6, M = 624, 651, 728, 757, 840, 871 for n = 25, 26, 27, 28, 29, 30, respectively. The largest class found may be slightly larger than this average. These codes are not always maximal, and one finds A(26,6,12) ≥ 14852+2, A(29,6,10) ≥ 23870+7 by adding 2 (resp. 7) words to a gs-code.",
    "E": "six codes giving lower bounds for A(n,6,8) were constructed from S(5,7,28) by extending with a 1 bit, shortening to length n, and using a maximum independent set solver to append compatible blocks.",
-   "Pr": "from extended Preparata code."
+   "Pr": "from extended Preparata code.",
+   "mono": "A(n,d,w) >= A(n-1,d,w): the table gives only an upper bound for this length.",
+   "J": "Johnson bound computed by this repository from smaller cells (the table lists lower bounds only for this cell)."
   },
   "8": {
    "G": "From Golay code.",
    "S": "S(2,5,41), S(2,5,45), S(2,5,61), S(2,5,65).",
    "gA": "Group code using AGL(37) (by Yves Edel).",
    "gL": "Group code using PSL(2,43).",
-   "Tap": "from János Tapolcai: A(48,8,8) ≥ 12642=16*759+498, from A(24,8,8)=759, A(8,4)=16, and A(24,4,4)=498."
+   "Tap": "from János Tapolcai: A(48,8,8) ≥ 12642=16*759+498, from A(24,8,8)=759, A(8,4)=16, and A(24,4,4)=498.",
+   "mono": "A(n,d,w) >= A(n-1,d,w): the table gives only an upper bound for this length.",
+   "J": "Johnson bound computed by this repository from smaller cells (the table lists lower bounds only for this cell)."
   },
-  "10": {},
-  "12": {},
+  "10": {
+   "mono": "A(n,d,w) >= A(n-1,d,w): the table gives only an upper bound for this length.",
+   "J": "Johnson bound computed by this repository from smaller cells (the table lists lower bounds only for this cell)."
+  },
+  "12": {
+   "mono": "A(n,d,w) >= A(n-1,d,w): the table gives only an upper bound for this length.",
+   "J": "Johnson bound computed by this repository from smaller cells (the table lists lower bounds only for this cell)."
+  },
   "14": {
-   "bibd": "2-(31,10,3) design. Similarly, a 2-(37,9,2) design shows A(37,14,9) = 37, A(36,14,9) = 28."
+   "bibd": "2-(31,10,3) design. Similarly, a 2-(37,9,2) design shows A(37,14,9) = 37, A(36,14,9) = 28.",
+   "mono": "A(n,d,w) >= A(n-1,d,w): the table gives only an upper bound for this length.",
+   "J": "Johnson bound computed by this repository from smaller cells (the table lists lower bounds only for this cell)."
   },
-  "16": {},
-  "18": {}
+  "16": {
+   "mono": "A(n,d,w) >= A(n-1,d,w): the table gives only an upper bound for this length.",
+   "J": "Johnson bound computed by this repository from smaller cells (the table lists lower bounds only for this cell)."
+  },
+  "18": {
+   "mono": "A(n,d,w) >= A(n-1,d,w): the table gives only an upper bound for this length.",
+   "J": "Johnson bound computed by this repository from smaller cells (the table lists lower bounds only for this cell)."
+  }
  }
 }

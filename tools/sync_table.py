@@ -70,29 +70,83 @@ def cell_value(td):
                 link=("https://aeb.win.tue.nl/codes/" + link.group(1)) if link else "")
 
 
-def johnson_d4(cells):
-    """Fill missing d=4 upper bounds with the iterated Johnson bound over smaller cells:
-    A(n,4,w) <= floor(n/w * A(n-1,4,w-1)) and A(n,4,w) <= floor(n/(n-w) * A(n-1,4,w)),
-    using the proven optima (dotted values) where the table has them."""
-    exact = {(c["n"], c["w"]): c["hi"] for c in cells if c["d"] == 4 and c["hi"] is not None}
+def johnson(cells):
+    """Fill missing upper bounds with the iterated Johnson bound over smaller cells:
+    A(n,d,w) <= floor(n/w * A(n-1,d,w-1)) and A(n,d,w) <= floor(n/(n-w) * A(n-1,d,w)),
+    using the table's own upper bounds (or proven optima) wherever it has them."""
+    known = {(c["n"], c["d"], c["w"]): c["hi"] for c in cells if c["hi"] is not None}
     memo = {}
 
-    def ub(n, w):
+    def ub(n, d, w):
         w = min(w, n - w)
-        if w <= 1:
+        if w < 0:
+            return 0
+        if d > 2 * w:
             return 1
-        if w == 2:
-            return n // 2
-        if (n, w) in exact:
-            return exact[(n, w)]
-        if (n, w) not in memo:
-            memo[(n, w)] = min(n * ub(n - 1, w - 1) // w, n * ub(n - 1, w) // (n - w))
-        return memo[(n, w)]
+        if d == 2 * w:
+            return n // w
+        if (n, d, w) in known:
+            return known[(n, d, w)]
+        if (n, d, w) not in memo:
+            memo[(n, d, w)] = min(n * ub(n - 1, d, w - 1) // w, n * ub(n - 1, d, w) // (n - w))
+        return memo[(n, d, w)]
 
-    for c in cells:
-        if c["d"] == 4 and c["hi"] is None:
-            c["hi"] = max(ub(c["n"], c["w"]), c["lo"])
+    for c in sorted(cells, key=lambda c: c["n"]):
+        if c["hi"] is None:
+            c["hi"] = max(ub(c["n"], c["d"], c["w"]), c["lo"])
             c["usrc"] = ["J"]
+
+
+def parse_long(sec, d):
+    """The per-weight tables for longer codes ('Values of A(n,8,5)' and the like): rows of lengths
+    alternate with rows of values. Returns cells marked long=True."""
+    out = []
+    parts = re.split(r"<h3>(.*?)</h3>", sec, flags=re.S)
+    for title, body in zip(parts[1::2], parts[2::2]):
+        title = text_of(title)
+        ws = [int(w) for dd, w in re.findall(r"A\(n,(\d+),(\d+)\)", title) if int(dd) == d]
+        if not ws:
+            continue
+        lower_only = title.startswith("Lower bounds") or "Lower bounds only" in body[:400]
+        for table in re.findall(r"<table.*?</table>", body, re.S):
+            ns, want_n = None, True  # without a row header, rows alternate: lengths, then values
+            for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table, re.S):
+                th = [text_of(x) for x in re.findall(r"<th[^>]*>(.*?)</th>", row, re.S)]
+                tds = re.findall(r"<td([^>]*)>(.*?)</td>", row, re.S)
+                texts = [text_of(td) for _, td in tds]
+                if not any(texts):
+                    continue
+                if all(re.fullmatch(r"\d+", t) for t in texts) and ((th and th[0] == "n") or (not th and want_n)):
+                    ns, want_n = [int(t) for t in texts], False
+                    continue
+                want_n = not th
+                if ns is None or len(tds) != len(ns):
+                    continue
+                m = re.fullmatch(r"w=(\d+)", th[0]) if th else None
+                if th and not m:
+                    continue
+                if not th and len(ws) != 1:
+                    continue
+                w = int(m.group(1)) if m else ws[0]
+                for n, (attrs, td) in zip(ns, tds):
+                    v = cell_value(td)
+                    if v is None:
+                        up = re.match(r"-\s*(\d+)", text_of(td))
+                        if not up:
+                            continue  # empty cell
+                        v = dict(lo=None, hi=int(up.group(1)), lsrc=[], usrc=[], dot=False, link="")
+                    elif lower_only and not v["dot"]:
+                        v["hi"] = None
+                    v.update(n=n, d=d, w=w, long=True, recent=('class="nw"' in attrs or 'class="nw"' in td))
+                    out.append(v)
+    # a cell that only gives an upper bound: the lower bound of the previous length still holds
+    by = {(c["n"], c["w"]): c for c in out}
+    for c in sorted(out, key=lambda c: c["n"]):
+        if c["lo"] is None:
+            prev = by.get((c["n"] - 1, c["w"]))
+            c["lo"] = prev["lo"] if prev and prev["lo"] is not None else 1
+            c["lsrc"] = ["mono"]
+    return out
 
 
 def parse(page):
@@ -124,16 +178,22 @@ def parse(page):
                         v["hi"] = None  # the d=4 table gives lower bounds only; a dot marks an optimum
                     v.update(n=n, d=d, w=w, recent=('class="nw"' in attrs or 'class="nw"' in td))
                     cells.append(v)
+        cells.extend(parse_long(sec, d))
+        by_d[str(d)]["mono"] = "A(n,d,w) >= A(n-1,d,w): the table gives only an upper bound for this length."
     seen, uniq = set(), []
     for c in cells:
         k = (c["n"], c["d"], c["w"])
         if k not in seen:
             seen.add(k)
-            uniq.append({k2: c[k2] for k2 in ("n", "d", "w", "lo", "hi", "lsrc", "usrc", "link", "recent")})
+            row = {k2: c[k2] for k2 in ("n", "d", "w", "lo", "hi", "lsrc", "usrc", "link", "recent")}
+            if c.get("long"):
+                row["long"] = True
+            uniq.append(row)
     uniq.sort(key=lambda c: (c["d"], c["n"], c["w"]))
-    johnson_d4(uniq)
-    by_d.setdefault("4", {})["J"] = ("Johnson bound computed by this repository from smaller cells "
-                                     "(Brouwer's d=4 table lists lower bounds only).")
+    johnson(uniq)
+    for d in by_d:
+        by_d[d]["J"] = ("Johnson bound computed by this repository from smaller cells "
+                        "(the table lists lower bounds only for this cell).")
     return uniq, {"global": glob, "by_d": by_d}
 
 

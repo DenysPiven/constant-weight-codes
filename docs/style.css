@@ -124,6 +124,8 @@ section { padding: 72px 16px; }
 .map-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
 .grid-wrap { overflow-x: auto; padding-bottom: 8px; }
 .grid { display: grid; gap: 3px; width: max-content; }
+.grid[hidden], .grid-cap[hidden] { display: none; }
+.grid-cap { margin: 32px 0 12px; font: 600 13px var(--mono); color: var(--ink-2); position: sticky; left: 0; width: max-content; max-width: 100%; }
 .gh { font: 600 12px var(--mono); color: var(--ink-2); display: grid; place-items: center; height: 26px; }
 .gh.row { position: sticky; left: 0; background: var(--bg); z-index: 1; width: 34px; height: var(--cell); }
 .corner { font: 11px var(--mono); color: var(--ink-2); display: grid; place-items: center; position: sticky; left: 0; background: var(--bg); z-index: 2; }
