@@ -534,6 +534,20 @@
  {
   "n": 30,
   "d": 12,
+  "w": 13,
+  "size": 240,
+  "previous": 239,
+  "file": "codes/d12/a30.12.13.240.txt",
+  "author": "Unknown (public claude.ai artifact)",
+  "github": "",
+  "date": "2026-12-05",
+  "method": "Published in a public claude.ai artifact, 'Four New Constant-Weight Code Bounds' (5 Dec 2026): a plain swap search on a shortened coset of a [32,11,12] code, x^5 type; keeps 223 of 234 seed words and adds 17; proved in Lean 4 there. Not in Brouwer's table as of 2026-12-08. Code copied from the artifact and verified with verify.py.",
+  "link": "https://claude.ai/artifact/EJKRoF7H3EiEptdYbjW23k",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 30,
+  "d": 12,
   "w": 14,
   "size": 290,
   "previous": 289,
