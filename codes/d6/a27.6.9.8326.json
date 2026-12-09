@@ -1,0 +1,7 @@
+{
+ "author": "Masoud",
+ "github": "masoud-al",
+ "date": "2026-12-09",
+ "method": "Started from Brouwer's 8325-word code and ran twelve two-hour whole-space local searches with seeds 2161–2172 and a shared 32-bit conflict cache. CP-SAT repair expanded the union of 2429 distinct snapshots by releasing additional seed words and found a one-word improvement.",
+ "previous": 8325
+}
