@@ -1,9 +1,9 @@
 {
  "author": "Thibaud Francony",
  "github": "thibaud360",
- "date": "",
+ "date": "2026-12-08",
  "method": "Emailed to A. E. Brouwer (2026-12-07, 4 new codes; A(28,8,9) submitted 2026-12-08); listed in the table with label Fra. Iterated local search from the table's code or a neighbouring cell (https://github.com/thibaud360/constant-weight-codes). Code downloaded from the table and verified with verify.py.",
- "previous": ,
- "link": "https://aeb.win.tue.nl/codes/cwc/d8/a27.8.11.2515 2503 2026-12-07H",
+ "previous": 1419,
+ "link": "https://aeb.win.tue.nl/codes/cwc/d8/a28.8.9.1428H",
  "added_by": "DenysPiven"
 }
