@@ -434,6 +434,20 @@
   "added_by": ""
  },
  {
+  "n": 52,
+  "d": 6,
+  "w": 6,
+  "size": 12713,
+  "previous": 12712,
+  "file": "codes/d6/a52.6.6.12713.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-10",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from the table's 12712-word code; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
   "n": 26,
   "d": 8,
   "w": 9,
