@@ -92,10 +92,10 @@
   <section id="people" class="people">
     <div class="section-head">
       <h2>People</h2>
-      <p>Everyone whose code raised a lower bound here, ranked by the number of cells they raised;
-        ties go to whoever closed more of the gap (bits = log₂(new size ÷ previous size), summed).
-        Codes found elsewhere are credited to their authors and link to the original. Open a pull request with a
-        better code and your name appears here.</p>
+      <p>Everyone whose code raised a lower bound here, or whose proof lowered an upper bound, ranked by the number
+        of bounds they improved; ties go to whoever closed more of the gap (bits = log₂ of the ratio of new to previous
+        bound, summed). Results found elsewhere are credited to their authors and link to the original. Upper bounds are
+        proofs and are not re-checked here. Open a pull request with a better code and your name appears here.</p>
     </div>
     <ol class="board" id="board"></ol>
   </section>
@@ -125,7 +125,7 @@
   <section id="log" class="log">
     <div class="section-head">
       <h2>Log</h2>
-      <p>Codes submitted here that beat the table, newest first.</p>
+      <p>Codes (≥) and upper bounds (≤) collected here that beat the table, newest first.</p>
     </div>
     <ol class="log-list" id="log-list"></ol>
     <button type="button" class="btn" id="log-more" hidden></button>

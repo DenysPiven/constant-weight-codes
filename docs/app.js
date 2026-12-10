@@ -25,7 +25,7 @@ function startZoom() {
   try { const z = Number(localStorage.getItem('cwc-zoom')); if (localStorage.getItem('cwc-zoom') != null && z >= 0 && z < ZOOMS.length) return z; } catch {}
   return matchMedia('(pointer: coarse)').matches ? 1 : 0;
 }
-const state = { zoom: startZoom(), d: 6, filter: 'all', sel: null, cells: [], byKey: new Map(), sources: { global: {}, by_d: {} }, records: [], claims: new Map(), prompt: '' };
+const state = { zoom: startZoom(), d: 6, filter: 'all', sel: null, cells: [], byKey: new Map(), sources: { global: {}, by_d: {} }, records: [], uppers: [], claims: new Map(), prompt: '' };
 
 async function getJSON(url, fallback) {
   try { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw 0; return await r.json(); } catch { return fallback; }
@@ -33,26 +33,34 @@ async function getJSON(url, fallback) {
 
 /* ---------- data ---------- */
 async function load() {
-  const [table, sources, records, prompt] = await Promise.all([
+  const [table, sources, records, uppers, prompt] = await Promise.all([
     getJSON('data/table.json', { cells: [] }),
     getJSON('data/sources.json', { global: {}, by_d: {} }),
     getJSON('data/records.json', []),
+    getJSON('data/upper.json', []),
     fetch(`https://raw.githubusercontent.com/${REPO}/main/AGENT_PROMPT.md`).then(r => r.ok ? r.text() : '').catch(() => ''),
   ]);
-  state.sources = sources; state.records = records; state.prompt = prompt.trim();
+  state.sources = sources; state.records = records; state.uppers = uppers; state.prompt = prompt.trim();
   $('#synced').textContent = table.fetched || 'unknown';
   const best = new Map();
   for (const r of records) {
     const w = Math.min(r.w, r.n - r.w), k = key(r.n, r.d, w);
     if (!best.has(k) || best.get(k).size < r.size) best.set(k, r);
   }
+  const bestU = new Map();
+  for (const u of uppers) {
+    const w = Math.min(u.w, u.n - u.w), k = key(u.n, u.d, w);
+    if (!bestU.has(k) || bestU.get(k).bound > u.bound) bestU.set(k, u);
+  }
   state.cells = table.cells.map(c => {
-    const rec = best.get(key(c.n, c.d, c.w));
+    const rec = best.get(key(c.n, c.d, c.w)), ub = bestU.get(key(c.n, c.d, c.w));
     const lo = rec ? Math.max(rec.size, c.lo) : c.lo;
-    const open = lo < c.hi;
-    const room = open ? Math.log2(c.hi / lo) : 0;
+    const urec = ub && ub.bound < c.hi ? ub : null;
+    const hi = urec ? Math.max(urec.bound, lo) : c.hi;
+    const open = lo < hi;
+    const room = open ? Math.log2(hi / lo) : 0;
     const raised = rec && rec.size >= c.lo && rec.size > (rec.previous || 0) ? rec : null;
-    return { ...c, lo0: raised && rec.size === c.lo ? (rec.previous || c.lo) : c.lo, lo, open, room, rec: raised, ahead: !!raised && rec.size > c.lo };
+    return { ...c, hi0: c.hi, hi, urec, lo0: raised && rec.size === c.lo ? (rec.previous || c.lo) : c.lo, lo, open, room, rec: raised, ahead: !!raised && rec.size > c.lo };
   });
   for (const c of state.cells) state.byKey.set(key(c.n, c.d, c.w), c);
   loadClaims();
@@ -82,13 +90,13 @@ const colour = c => `color-mix(in oklch, var(--loose) ${Math.round(tOf(c) * 100)
 
 /* ---------- hero ---------- */
 function renderStats() {
-  const all = state.cells, open = all.filter(c => c.open), mine = all.filter(c => c.rec);
+  const all = state.cells, open = all.filter(c => c.open), mine = all.filter(c => c.rec || c.urec);
   const bits = open.reduce((s, c) => s + c.room, 0);
-  const gained = mine.reduce((s, c) => s + Math.log2(c.lo / c.lo0), 0);
+  const gained = mine.reduce((s, c) => s + Math.log2(c.lo / c.lo0) + Math.log2(c.hi0 / c.hi), 0);
   const stats = [['cells', fmt(all.length)], ['open', fmt(open.length)], ['settled', fmt(all.length - open.length)], ['improved here', fmt(mine.length), 'mine']];
   fill($('#stats'), ...stats.map(([k, v, cls]) => h('div', {}, h('dt', { text: k }), h('dd', { class: cls, text: v }))));
   const bins = [0, 0, 0, 0, 0];
-  for (const c of open) if (!c.rec) bins[Math.min(4, Math.floor(tOf(c) * 5))]++;
+  for (const c of open) if (!c.rec && !c.urec) bins[Math.min(4, Math.floor(tOf(c) * 5))]++;
   const total = all.length, seg = [];
   seg.push(h('span', { style: `width:${(all.length - open.length - mine.filter(c => !c.open).length) / total * 100}%;background:var(--exact)`, title: 'settled' }));
   bins.forEach((b, i) => seg.push(h('span', { style: `width:${b / total * 100}%;background:color-mix(in oklch, var(--loose) ${i * 25}%, var(--tight))`, title: `${b} open cells` })));
@@ -96,7 +104,7 @@ function renderStats() {
   const m = $('#meter'); fill(m, ...seg);
   m.setAttribute('aria-label', `${all.length - open.length} settled cells, ${open.length} open, ${mine.length} improved here`);
   $('#meter-note').textContent = `${open.length} of ${all.length} cells are open. Their ranges add up to ${bits.toFixed(0)} bits of uncertainty `
-    + `(log₂ of upper ÷ lower, summed over open cells)` + (mine.length ? `; codes from this repository removed ${gained.toFixed(2)} bits so far.` : '; nothing removed here yet.');
+    + `(log₂ of upper ÷ lower, summed over open cells)` + (mine.length ? `; codes and upper bounds collected here removed ${gained.toFixed(2)} bits so far.` : '; nothing removed here yet.');
 }
 
 function lattice() {
@@ -180,15 +188,16 @@ function selectD(d, scroll) {
 
 function cellButton(c) {
   const k = key(c.n, c.d, c.w);
-  const dim = (state.filter === 'open' && !c.open) || (state.filter === 'mine' && !c.rec);
-  const cls = ['cell', c.open ? 'open' : 'exact', c.rec && 'mine', c.rec && (c.ahead ? 'ahead' : 'adopted'), c.recent && 'recent', state.claims.has(k) && 'claimed', dim && 'dim'].filter(Boolean).join(' ');
+  const dim = (state.filter === 'open' && !c.open) || (state.filter === 'mine' && !c.rec && !c.urec);
+  const cls = ['cell', c.open ? 'open' : 'exact', c.rec && 'mine', c.rec && (c.ahead ? 'ahead' : 'adopted'), c.urec && 'ub', c.recent && 'recent', state.claims.has(k) && 'claimed', dim && 'dim'].filter(Boolean).join(' ');
   return h('button', {
     class: cls, type: 'button', style: c.open && !(c.rec && c.ahead) ? `background:${colour(c)}` : null,
     'aria-pressed': String(state.sel === k),
     'aria-label': `A(${c.n},${c.d},${c.w}) ${c.open ? `between ${c.lo} and ${c.hi}` : `= ${c.lo}`}`,
     title: `A(${c.n},${c.d},${c.w}) ${c.open ? `${fmt(c.lo)} – ${fmt(c.hi)}` : '= ' + fmt(c.lo)}`,
     onclick: () => openCell(k),
-  }, short(c.lo), c.rec ? h('small', { class: 'plus', text: `+${short(c.rec.size - (c.rec.previous || c.lo0))}` }) : null);
+  }, short(c.lo), c.rec ? h('small', { class: 'plus', text: `+${short(c.rec.size - (c.rec.previous || c.lo0))}` }) : null,
+    c.urec ? h('small', { class: 'minus', text: `−${short(c.hi0 - c.hi)}` }) : null);
 }
 
 function renderGrid() {
@@ -225,6 +234,7 @@ function renderLegend() {
     h('li', {}, h('span', { class: 'sw void' }), 'not in the table'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--ink);box-shadow:inset 0 0 0 2px var(--mine)' }), 'raised here, ahead of the table'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--tight);box-shadow:inset 0 0 0 3px var(--mine)' }), 'raised here, now in the table'),
+    h('li', {}, h('span', { class: 'sw', style: 'background:var(--tight);border-top:3px solid var(--mine)' }), 'upper bound lowered here, ahead of the table'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--loose)' }, h('i', { style: 'position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--bg)' })), 'changed in the table recently'),
     h('li', {}, h('span', { class: 'sw', style: 'background:var(--loose)' }, h('i', { style: 'position:absolute;bottom:3px;left:3px;width:6px;height:2px;background:var(--bg)' })), 'claimed by someone'),
   );
@@ -247,7 +257,7 @@ function renderDetail(k) {
   const c = state.byKey.get(k), el = $('#detail');
   const claims = state.claims.get(k) || [];
   const t = c.w - c.d / 2;
-  const status = c.rec ? ['mine', 'improved here'] : c.open ? ['open', 'open'] : ['exact', 'settled'];
+  const status = c.rec || c.urec ? ['mine', 'improved here'] : c.open ? ['open', 'open'] : ['exact', 'settled'];
   const pct = v => `${Math.max(.5, Math.min(100, v / c.hi * 100))}%`;
   const track = h('div', { class: 'track' },
     h('span', { class: 'fill', style: `width:${pct(c.lo0)}` }),
@@ -269,7 +279,8 @@ function renderDetail(k) {
       track,
       h('p', { class: 'range-note', text: c.open
         ? `The upper bound is ${(c.hi / c.lo).toFixed(2)}× the lower bound (${c.room.toFixed(2)} bits of room).` + (c.rec ? (c.ahead ? ` Raised here from ${fmt(c.lo0)}; the table does not have it yet.` : ` Raised here first (from ${fmt(c.lo0)}); the table has it now.`) : '')
-        : 'Bounds meet: this value is known exactly.' })),
+          + (c.urec ? ` Upper bound lowered from the table's ${fmt(c.hi0)}; the table does not have it yet.` : '')
+        : 'Bounds meet: this value is known exactly.' + (c.urec ? ` The upper bound ${fmt(c.hi)} is newer than the table's ${fmt(c.hi0)}.` : '') })),
     h('dl', { class: 'facts' },
       h('dt', { text: 'Words of weight w' }), h('dd', { class: 'num', text: fmt(binom(c.n, c.w)) }),
       h('dt', { text: 'Conflict' }), h('dd', { text: `two words share more than ${t} ones` })),
@@ -278,6 +289,9 @@ function renderDetail(k) {
     c.rec ? h('div', { class: 'src' }, h('div', {}, 'This repository: ', h('b', { text: fmt(c.rec.size) })),
       h('p', {}, who(c.rec), ` · ${c.rec.date} · `, h('a', { href: `${GH}/blob/main/${c.rec.file}`, text: 'code' }), c.rec.link ? [' · ', h('a', { href: c.rec.link, text: 'source' })] : null),
       c.rec.method ? h('p', { text: c.rec.method }) : null) : null,
+    c.urec ? h('div', { class: 'src' }, h('div', {}, 'Upper bound collected here: ', h('b', { text: `≤ ${fmt(c.urec.bound)}` })),
+      h('p', {}, who(c.urec), ` · ${c.urec.date} · `, h('a', { href: c.urec.link, text: 'proof' })),
+      c.urec.method ? h('p', { text: c.urec.method }) : null) : null,
     claims.length ? h('p', { class: 'claims' }, 'Claimed: ', ...claims.map((x, i) => [i ? ', ' : '', h('a', { href: x.url, text: `@${x.user}` }), ` (${x.date})`])) : null,
     h('div', { class: 'actions' },
       c.open ? h('a', { class: 'btn primary', href: issueUrl, target: '_blank', rel: 'noopener' }, 'Claim this cell') : null,
@@ -301,6 +315,17 @@ function renderBoard() {
     if ((r.date || '') > p.last) p.last = r.date || '';
     people.set(id, p);
   }
+  for (const u of state.uppers) {
+    const id = u.github || u.author || 'unknown';
+    const p = people.get(id) || { id, name: u.author || u.github, github: u.github, link: u.link, cells: new Set(), items: [], words: 0, bits: 0, last: '' };
+    const prev = u.previous || u.bound;
+    p.cells.add(key(u.n, u.d, Math.min(u.w, u.n - u.w)) + 'u');
+    p.items.push({ n: u.n, d: u.d, w: u.w, size: u.bound, prev, upper: true });
+    p.cut = (p.cut || 0) + Math.max(0, prev - u.bound);
+    p.bits += Math.log2(prev / u.bound);
+    if ((u.date || '') > p.last) p.last = u.date || '';
+    people.set(id, p);
+  }
   const list = [...people.values()].sort((a, b) => b.cells.size - a.cells.size || b.bits - a.bits);
   const box = $('#board');
   if (!list.length) { fill(box, h('li', { class: 'log-empty' }, 'Nobody yet. The first accepted code puts its author here.')); return; }
@@ -312,8 +337,8 @@ function renderBoard() {
       p.github ? h('a', { href: `https://github.com/${p.github}`, text: p.name }) : (p.link ? h('a', { href: p.link, text: p.name }) : h('span', { text: p.name }))),
     h('span', { class: 'score' },
       h('span', { class: 'sbar' }, h('span', { style: `width:${Math.max(4, p.cells.size / top * 100)}%` })),
-      h('span', { class: 'num', text: `${p.cells.size} ${p.cells.size === 1 ? 'raise' : 'raises'}` })),
-    h('span', { class: 'meta', text: `+${fmt(p.words)} ${p.words === 1 ? 'word' : 'words'} · ${p.bits < 0.01 ? p.bits.toPrecision(2) : p.bits.toFixed(3)} bits closed · last ${p.last}` }),
+      h('span', { class: 'num', text: `${p.cells.size} ${p.cells.size === 1 ? 'bound' : 'bounds'}` })),
+    h('span', { class: 'meta', text: [p.words ? `+${fmt(p.words)} ${p.words === 1 ? 'word' : 'words'}` : '', p.cut ? `upper −${fmt(p.cut)}` : ''].filter(Boolean).join(' · ') + ` · ${p.bits < 0.01 ? p.bits.toPrecision(2) : p.bits.toFixed(3)} bits closed · last ${p.last}` }),
     raisesBox(p.items.sort((a, b) => a.d - b.d || a.n - b.n || a.w - b.w)))));
 }
 
@@ -341,20 +366,21 @@ function who(r) {
 function cellLink(r) {
   const k = key(r.n, r.d, Math.min(r.w, r.n - r.w));
   return h('a', { class: 'raise', href: `#A${r.n}-${r.d}-${r.w}`, onclick: e => { e.preventDefault(); openCell(k); $('#map').scrollIntoView({ behavior: 'smooth' }); } },
-    h('b', { text: `A(${r.n},${r.d},${r.w})` }), ` ${fmt(r.prev)} → ${fmt(r.size)} `, h('em', { text: `+${fmt(r.size - r.prev)}` }));
+    h('b', { text: `A(${r.n},${r.d},${r.w})` }), r.upper ? ` ≤ ${fmt(r.prev)} → ${fmt(r.size)} ` : ` ${fmt(r.prev)} → ${fmt(r.size)} `,
+    h('em', { text: r.upper ? `−${fmt(r.prev - r.size)}` : `+${fmt(r.size - r.prev)}` }));
 }
 
 function renderLog(all = false) {
-  const recs = [...state.records].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.d - a.d || b.n - a.n);
+  const recs = [...state.records, ...state.uppers.map(u => ({ ...u, size: u.bound, upper: true }))].sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.d - a.d || b.n - a.n);
   const box = $('#log-list'), more = $('#log-more'), FIRST = 8;
   if (!recs.length) { fill(box, h('li', { class: 'log-empty' }, 'No new records yet. The first one will appear here.')); more.hidden = true; return; }
   fill(box, ...(all ? recs : recs.slice(0, FIRST)).map(r => {
     const k = key(r.n, r.d, Math.min(r.w, r.n - r.w)), c = state.byKey.get(k), prev = r.previous || (c ? c.lo0 : 0);
     return h('li', {}, h('span', { class: 'when', text: r.date }),
       h('a', { class: 'what', href: `#A${r.n}-${r.d}-${r.w}`, onclick: e => { e.preventDefault(); openCell(k); $('#map').scrollIntoView({ behavior: 'smooth' }); } },
-        `A(${r.n},${r.d},${r.w}) ≥ `, h('em', { text: fmt(r.size) }), prev ? h('small', { text: ` +${fmt(r.size - prev)}` }) : null),
+        `A(${r.n},${r.d},${r.w}) ${r.upper ? '≤' : '≥'} `, h('em', { text: fmt(r.size) }), prev ? h('small', { text: r.upper ? ` −${fmt(prev - r.size)}` : ` +${fmt(r.size - prev)}` }) : null),
       h('span', { class: 'by' }, who(r)),
-      h('span', { class: 'links' }, h('a', { href: `${GH}/blob/main/${r.file}`, text: 'code' }), r.link ? [' · ', h('a', { href: r.link, text: 'source' })] : null));
+      h('span', { class: 'links' }, r.upper ? h('a', { href: r.link, text: 'proof' }) : [h('a', { href: `${GH}/blob/main/${r.file}`, text: 'code' }), r.link ? [' · ', h('a', { href: r.link, text: 'source' })] : null]));
   }));
   more.hidden = all || recs.length <= FIRST;
   more.textContent = `Show all ${recs.length}`;

@@ -43,3 +43,8 @@ if __name__ == "__main__":
     recs = collect()
     json.dump(recs, open(os.path.join(ROOT, "docs", "data", "records.json"), "w"), indent=1, ensure_ascii=False)
     print(f"{len(recs)} records")
+    ub_path = os.path.join(ROOT, "upper", "bounds.json")
+    ubs = json.load(open(ub_path)) if os.path.exists(ub_path) else []
+    ubs.sort(key=lambda r: (r["d"], r["n"], r["w"], -r["bound"]))
+    json.dump(ubs, open(os.path.join(ROOT, "docs", "data", "upper.json"), "w"), indent=1, ensure_ascii=False)
+    print(f"{len(ubs)} upper bounds")
