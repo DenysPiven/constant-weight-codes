@@ -258,11 +258,13 @@ function renderDetail(k) {
   const claims = state.claims.get(k) || [];
   const t = c.w - c.d / 2;
   const status = c.rec || c.urec ? ['mine', 'improved here'] : c.open ? ['open', 'open'] : ['exact', 'settled'];
-  const pct = v => `${Math.max(.5, Math.min(100, v / c.hi * 100))}%`;
+  const pct = v => `${Math.max(.5, Math.min(100, v / c.hi0 * 100))}%`;
   const track = h('div', { class: 'track' },
     h('span', { class: 'fill', style: `width:${pct(c.lo0)}` }),
     c.rec ? h('span', { class: 'gain', style: `left:${pct(c.lo0)};width:calc(${pct(c.lo)} - ${pct(c.lo0)} + 2px)` }) : null,
-    c.rec ? h('span', { class: 'tick', style: `left:${pct(c.lo0)}`, title: `table: ${c.lo0}` }) : null);
+    c.rec ? h('span', { class: 'tick', style: `left:${pct(c.lo0)}`, title: `table: ${c.lo0}` }) : null,
+    c.urec ? h('span', { class: 'cut', style: `left:${pct(c.hi)};right:0`, title: `upper bound lowered from ${c.hi0} to ${c.hi}` }) : null,
+    c.urec ? h('span', { class: 'tick', style: `left:${pct(c.hi)}`, title: `new upper bound: ${c.hi}` }) : null);
   const src = (title, labs, fallback) => h('div', { class: 'src' }, h('div', {}, h('span', { text: title + ': ' }),
     labs.length ? labs.map(l => h('b', { text: l })) : h('span', { class: 'muted', text: fallback })),
     ...labs.map(l => labelText(l, c.d)).filter(Boolean).map(s => h('p', { text: s })));
@@ -275,7 +277,7 @@ function renderDetail(k) {
     h('div', { class: 'range' },
       h('div', { class: 'range-nums' },
         h('span', {}, h('small', { text: 'lower bound' }), fmt(c.lo)),
-        h('span', {}, h('small', { text: 'upper bound' }), fmt(c.hi))),
+        h('span', {}, h('small', { text: 'upper bound' }), fmt(c.hi), c.urec ? h('small', { class: 'was', text: `table: ${fmt(c.hi0)}` }) : null)),
       track,
       h('p', { class: 'range-note', text: c.open
         ? `The upper bound is ${(c.hi / c.lo).toFixed(2)}× the lower bound (${c.room.toFixed(2)} bits of room).` + (c.rec ? (c.ahead ? ` Raised here from ${fmt(c.lo0)}; the table does not have it yet.` : ` Raised here first (from ${fmt(c.lo0)}); the table has it now.`) : '')
