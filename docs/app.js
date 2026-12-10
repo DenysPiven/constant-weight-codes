@@ -314,7 +314,20 @@ function renderBoard() {
       h('span', { class: 'sbar' }, h('span', { style: `width:${Math.max(4, p.cells.size / top * 100)}%` })),
       h('span', { class: 'num', text: `${p.cells.size} ${p.cells.size === 1 ? 'raise' : 'raises'}` })),
     h('span', { class: 'meta', text: `+${fmt(p.words)} ${p.words === 1 ? 'word' : 'words'} · ${p.bits < 0.01 ? p.bits.toPrecision(2) : p.bits.toFixed(3)} bits closed · last ${p.last}` }),
-    h('span', { class: 'raises' }, ...p.items.sort((a, b) => a.d - b.d || a.n - b.n || a.w - b.w).map(cellLink)))));
+    raisesBox(p.items.sort((a, b) => a.d - b.d || a.n - b.n || a.w - b.w)))));
+}
+
+/* a person's raises: the first few, the rest behind a button */
+function raisesBox(items, FIRST = 4) {
+  const box = h('span', { class: 'raises' });
+  const draw = all => {
+    const shown = all ? items : items.slice(0, FIRST);
+    fill(box, ...shown.map(cellLink),
+      items.length > FIRST ? h('button', { class: 'raise more', type: 'button', onclick: () => draw(!all) },
+        all ? 'Show fewer' : `+${items.length - FIRST} more`) : null);
+  };
+  draw(false);
+  return box;
 }
 
 /* author name, linked to their GitHub profile (or their own page when there is no handle) */
