@@ -224,6 +224,20 @@
   "added_by": ""
  },
  {
+  "n": 57,
+  "d": 4,
+  "w": 5,
+  "size": 75727,
+  "previous": 75726,
+  "file": "codes/d4/a57.4.5.75727.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-10",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from the table's 75700-word code; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
   "n": 58,
   "d": 4,
   "w": 5,
@@ -244,6 +258,20 @@
   "size": 115336,
   "previous": 115322,
   "file": "codes/d4/a63.4.5.115336.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-10",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from the table's 115322-word code; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
+  "n": 63,
+  "d": 4,
+  "w": 5,
+  "size": 115337,
+  "previous": 115336,
+  "file": "codes/d4/a63.4.5.115337.txt",
   "author": "Denys Piven",
   "github": "DenysPiven",
   "date": "2026-12-10",
