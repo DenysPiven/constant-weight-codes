@@ -8491,13 +8491,13 @@
 "n": 35,
 "d": 8,
 "w": 7,
-"lo": 670,
+"lo": 680,
 "hi": 1445,
 "lsrc": [
-"g"
+"Nic"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/i35.7",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a35.8.7.680H",
 "recent": false,
 "long": true
 },
@@ -9079,15 +9079,15 @@
 "n": 45,
 "d": 8,
 "w": 8,
-"lo": 8258,
+"lo": 8271,
 "hi": 21285,
 "lsrc": [
-"Hu"
+"Moy"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a45.8.8.8258H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a45.8.8.8271H",
 "recent": false,
 "long": true
 },
