@@ -238,6 +238,34 @@
   "added_by": ""
  },
  {
+  "n": 41,
+  "d": 4,
+  "w": 5,
+  "size": 19583,
+  "previous": 19570,
+  "file": "codes/d4/a41.4.5.19583.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-11",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from our 19570-word code; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
+  "n": 51,
+  "d": 4,
+  "w": 5,
+  "size": 47785,
+  "previous": 47460,
+  "file": "codes/d4/a51.4.5.47785.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-11",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from the table's A(50,4,5) code (43960 words, Kerem Dilker) with a zero coordinate appended, then from our best code; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
   "n": 55,
   "d": 4,
   "w": 5,
@@ -520,6 +548,20 @@
  {
   "n": 26,
   "d": 6,
+  "w": 11,
+  "size": 12727,
+  "previous": 12724,
+  "file": "codes/d6/a26.6.11.12727.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-11",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from the table's 12724-word code (Masoud); checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
+  "n": 26,
+  "d": 6,
   "w": 13,
   "size": 16378,
   "previous": 16254,
@@ -574,6 +616,20 @@
   "added_by": ""
  },
  {
+  "n": 38,
+  "d": 6,
+  "w": 5,
+  "size": 736,
+  "previous": 714,
+  "file": "codes/d6/a38.6.5.736.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-11",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from the table's A(37,6,5) code (676 words, Kerem Dilker) with a zero coordinate appended, then from our best code; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
   "n": 49,
   "d": 6,
   "w": 6,
@@ -612,6 +668,20 @@
   "github": "DenysPiven",
   "date": "2026-12-11",
   "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from our 10136-word code; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
+  "n": 49,
+  "d": 6,
+  "w": 6,
+  "size": 10138,
+  "previous": 10137,
+  "file": "codes/d6/a49.6.6.10138.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-11",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from our 10137-word code; checked with verify.py.",
   "link": "",
   "added_by": ""
  },
@@ -822,6 +892,20 @@
   "github": "DenysPiven",
   "date": "2026-12-11",
   "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from a shortening of the table's A(32,8,8) code on one coordinate, then from our best code; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
+  "n": 31,
+  "d": 8,
+  "w": 8,
+  "size": 1375,
+  "previous": 1374,
+  "file": "codes/d8/a31.8.8.1375.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-11",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from our 1374-word code; checked with verify.py.",
   "link": "",
   "added_by": ""
  },

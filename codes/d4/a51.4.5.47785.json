@@ -1,0 +1,7 @@
+{
+ "author": "Denys Piven",
+ "github": "DenysPiven",
+ "date": "2026-12-11",
+ "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from the table's A(50,4,5) code (43960 words, Kerem Dilker) with a zero coordinate appended, then from our best code; checked with verify.py.",
+ "previous": 47460
+}
