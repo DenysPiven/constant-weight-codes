@@ -2,6 +2,6 @@
  "author": "Denys Piven",
  "github": "DenysPiven",
  "date": "2026-12-10",
- "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from the table's 115322-word code; checked with verify.py.",
- "previous": 115337
+ "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from the table's 115322-word code; continued from our own intermediate codes (115322 -> 115336 -> 115337 -> 115339, all checked with verify.py).",
+ "previous": 115322
 }

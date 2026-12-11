@@ -6,7 +6,7 @@
 // it conflicts with) is kept in memory. Moves: free insertions, (1,2)-swaps, and forced
 // insertions of a low-conflict word (plateau walk), as in ARW iterated local search.
 //
-// On top of hunt.c:
+// On top of the earlier hunt.c (removed; see search/README.md):
 //  - candidate buckets: every word outside the code with 1..KB conflicts sits in a bucket by its
 //    conflict count, so a forced insertion draws uniformly from the cheapest words of the whole
 //    space (idea from Masoud's hunt_cached_buckets.c) -- kept here without the full adjacency

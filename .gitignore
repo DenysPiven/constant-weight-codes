@@ -1,9 +1,6 @@
-search/cwc
-search/mis2
 work/
 *.start.txt
 __pycache__/
 .DS_Store
-search/hunt
 search/vfy
 search/hunt3

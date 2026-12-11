@@ -20,7 +20,7 @@ collects new codes that beat the lower bounds, each one checked by a program.
 | `codes/` | new record codes submitted here, with who and how |
 | `verify.py` | checks a code: length, weight, distinct words, every pair at distance >= d |
 | `tools/` | table sync, record download (`fetch_code.py`), pull request check |
-| `search/` | baseline search tools in C and Python |
+| `search/` | `hunt3`, the whole-space local search, and `vfy`, a fast checker |
 | `docs/` | the map, served by GitHub Pages straight from this folder |
 | `AGENT_PROMPT.md` | a ready prompt to point a coding agent at an open cell |
 
@@ -51,5 +51,5 @@ cells (source label `J`).
 The map also covers the table's separate lists for longer codes of one fixed weight (for example
 A(n,8,5) up to n = 64 and A(n,14,8) up to n = 76); in `table.json` these cells carry `"long": true`.
 Where such a list gives only an upper bound for a length, the lower bound of the previous length
-is used (source label `mono`). Of the search tools, `search/hunt3` takes words of up to 64 bits and reaches
-these cells; the older ones stop at 32 bits.
+is used (source label `mono`). `search/hunt3` takes words of up to 64 bits and reaches
+these cells.

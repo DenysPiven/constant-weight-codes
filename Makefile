@@ -1,15 +1,6 @@
 CFLAGS ?= -O3 -march=native
 
-all: search/cwc search/mis2 search/hunt search/hunt3 search/vfy
-
-search/cwc: search/cwc.c
-	cc $(CFLAGS) -o $@ $< -lpthread
-
-search/mis2: search/mis2.c
-	cc $(CFLAGS) -o $@ $<
-
-search/hunt: search/hunt.c
-	cc $(CFLAGS) -o $@ $<
+all: search/hunt3 search/vfy
 
 search/hunt3: search/hunt3.c
 	cc $(CFLAGS) -o $@ $<
@@ -23,6 +14,6 @@ serve:
 	cd docs && python3 -m http.server 8000
 
 clean:
-	rm -rf search/cwc search/mis2 search/hunt search/hunt3 search/vfy
+	rm -rf search/hunt3 search/vfy
 
 .PHONY: all serve clean

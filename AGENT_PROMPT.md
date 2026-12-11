@@ -16,13 +16,13 @@ Work like this:
    If the cell has no downloadable code, build a start code yourself. (macOS certificate
    error: prefix the command with SSL_CERT_FILE=/etc/ssl/cert.pem.)
 4. Search for a larger code. The strongest tool here is the whole-space local search:
-       search/hunt <n> <d> <w> work/start.txt work/best.txt 3600 1
+       search/hunt3 <n> <d> <w> work/start.txt work/best.txt 300 1
    (iterated local search over every weight-w word at once; runs for the given seconds and
    writes best.txt only when the code grows; rerun from best.txt with another seed to go on).
-   It needs about 6 bytes per word of the space, C(n,w); if that does not fit in memory, use
-   the baseline instead:
-       python search/rr.py <n> <d> <w> work/start.txt work/best.txt 1 100000 work/rr 0.1 10
-   On a big machine, run one hunt per core on different cells. Better ideas are welcome:
+   It needs about 10 bytes per word of the space, C(n,w), and n <= 64. A neighbouring cell can
+   give a better start: the code of A(n-1,d,w) with a zero coordinate appended, or a code of
+   length n+1 shortened on its lightest coordinate (see search/README.md).
+   On a big machine, run one hunt3 per core on different cells. Better ideas are welcome:
    symmetry groups, linear code cosets, partition constructions for d=4, exact solvers.
 5. Verify. A result counts only when this prints OK:
        python verify.py work/best.txt <n> <d> <w>
