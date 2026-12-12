@@ -8691,13 +8691,13 @@
 "n": 39,
 "d": 8,
 "w": 5,
-"lo": 69,
+"lo": 70,
 "hi": 70,
 "lsrc": [
-"Bo"
+"Doe"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a39.8.5.69H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a39.8.5.70H",
 "recent": false,
 "long": true
 },
@@ -9153,13 +9153,13 @@
 "n": 47,
 "d": 8,
 "w": 5,
-"lo": 101,
+"lo": 103,
 "hi": 103,
 "lsrc": [
-"Sa"
+"Doe"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a47.8.5.101",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a47.8.5.103H",
 "recent": false,
 "long": true
 },
@@ -11804,13 +11804,13 @@
 "n": 40,
 "d": 10,
 "w": 6,
-"lo": 45,
+"lo": 46,
 "hi": 46,
 "lsrc": [
-"g"
+"Doe"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/i40.6",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a40.10.6.46H",
 "recent": false,
 "long": true
 },
@@ -12182,7 +12182,7 @@
 "Doe"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a49.10.6.73",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a49.10.6.73H",
 "recent": false,
 "long": true
 },
