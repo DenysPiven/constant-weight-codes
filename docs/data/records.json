@@ -462,6 +462,20 @@
   "added_by": ""
  },
  {
+  "n": 31,
+  "d": 6,
+  "w": 5,
+  "size": 377,
+  "previous": 372,
+  "file": "codes/d6/a31.6.5.377.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-13",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository), 5-minute slices: one slice started from our own A(32,6,5) code (404 words, below the table's 416, built by the same search) shortened on its coordinate with the fewest ones (357 words) and reached 377; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
   "n": 38,
   "d": 6,
   "w": 5,
