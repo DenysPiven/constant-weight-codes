@@ -279,6 +279,18 @@
   "n": 31,
   "d": 10,
   "w": 7,
+  "bound": 106,
+  "previous": 109,
+  "author": "rstevens70",
+  "github": "rstevens70",
+  "date": "2026-10-17",
+  "method": "Delsarte linear programming bound with an exact rational dual certificate, published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/351) and checked there. Not re-verified here.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/351"
+ },
+ {
+  "n": 31,
+  "d": 10,
+  "w": 7,
   "bound": 98,
   "previous": 109,
   "author": "Calistra Labs",
@@ -370,6 +382,18 @@
   "date": "2026-12-10",
   "method": "Johnson bound from a certified smaller cell: floor(32*782/10) = 2502; checked by their C11 verifier on the certificate johnson/A_32_10_10_johnson_wr2502.cjhn1. Not re-verified here.",
   "link": "https://github.com/calistra-labs/calistra-math-proofs/tree/main/constant-weight-codes"
+ },
+ {
+  "n": 33,
+  "d": 10,
+  "w": 7,
+  "bound": 145,
+  "previous": 150,
+  "author": "rstevens70",
+  "github": "rstevens70",
+  "date": "2026-10-17",
+  "method": "Delsarte linear programming bound with an exact rational dual certificate, published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/349) and checked there. Not re-verified here.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/349"
  },
  {
   "n": 33,
@@ -516,6 +540,30 @@
   "link": "https://github.com/calistra-labs/calistra-math-proofs/tree/main/constant-weight-codes"
  },
  {
+  "n": 35,
+  "d": 12,
+  "w": 12,
+  "bound": 2777,
+  "previous": 3161,
+  "author": "calgulbenkian",
+  "github": "calgulbenkian",
+  "date": "2026-10-18",
+  "method": "Delsarte linear programming bound with an exact rational dual certificate, published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/454) and checked there. Not re-verified here.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/454"
+ },
+ {
+  "n": 36,
+  "d": 12,
+  "w": 12,
+  "bound": 3613,
+  "previous": 4275,
+  "author": "calgulbenkian",
+  "github": "calgulbenkian",
+  "date": "2026-10-18",
+  "method": "Delsarte linear programming bound with an exact rational dual certificate, published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/456) and checked there. Not re-verified here.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/456"
+ },
+ {
   "n": 32,
   "d": 14,
   "w": 11,
@@ -526,5 +574,29 @@
   "date": "2026-12-10",
   "method": "Semidefinite programming bound (B_4+ + M_0 + DH), certificate value 65.676376417861; checked by their C11 verifier on the certificate sdp/A_32_14_11_k4_pm_wr65.csdp1. Not re-verified here.",
   "link": "https://github.com/calistra-labs/calistra-math-proofs/tree/main/constant-weight-codes"
+ },
+ {
+  "n": 33,
+  "d": 14,
+  "w": 14,
+  "bound": 348,
+  "previous": 404,
+  "author": "calgulbenkian",
+  "github": "calgulbenkian",
+  "date": "2026-10-18",
+  "method": "Delsarte linear programming bound with an exact rational dual certificate, published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/453) and checked there. Not re-verified here.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/453"
+ },
+ {
+  "n": 35,
+  "d": 14,
+  "w": 14,
+  "bound": 837,
+  "previous": 1143,
+  "author": "calgulbenkian",
+  "github": "calgulbenkian",
+  "date": "2026-10-18",
+  "method": "Delsarte linear programming bound with an exact rational dual certificate, published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/455) and checked there. Not re-verified here.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/455"
  }
 ]

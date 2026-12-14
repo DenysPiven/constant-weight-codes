@@ -43,7 +43,7 @@ def popcount(x):
 def min_distance(C):
     if len(C) < 2:
         return 99
-    if np is not None:
+    if np is not None and max(C).bit_length() <= 64:
         a = np.array(C, dtype=np.uint64)
         best = 64
         for i in range(0, len(a), 1024):

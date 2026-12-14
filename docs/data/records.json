@@ -367,6 +367,20 @@
   "n": 26,
   "d": 6,
   "w": 9,
+  "size": 5997,
+  "previous": 5986,
+  "file": "codes/d6/a26.6.9.5997.txt",
+  "author": "Jean Francois Gutierrez",
+  "github": "DrZuzzjen",
+  "date": "2026-10-17",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/352); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/352",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 26,
+  "d": 6,
+  "w": 9,
   "size": 5998,
   "previous": 5997,
   "file": "codes/d6/a26.6.9.5998.txt",
@@ -446,6 +460,20 @@
   "method": "Started from Brouwer's 8325-word code and ran twelve two-hour whole-space local searches with seeds 2161–2172 and a shared 32-bit conflict cache. CP-SAT repair expanded the union of 2429 distinct snapshots by releasing additional seed words and found a one-word improvement.",
   "link": "",
   "added_by": ""
+ },
+ {
+  "n": 27,
+  "d": 6,
+  "w": 10,
+  "size": 13026,
+  "previous": 12987,
+  "file": "codes/d6/a27.6.10.13026.txt",
+  "author": "Ryan Freel",
+  "github": "rfreel",
+  "date": "2026-10-14",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/28); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/28",
+  "added_by": "DenysPiven"
  },
  {
   "n": 28,
@@ -557,6 +585,20 @@
   "date": "2026-12-03",
   "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1342); the search method is described there. Added here with a link to the original; verified with verify.py.",
   "link": "https://github.com/elder-plinius/V3R1T4S/pull/1342",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 27,
+  "d": 8,
+  "w": 10,
+  "size": 1740,
+  "previous": 1737,
+  "file": "codes/d8/a27.8.10.1740.txt",
+  "author": "calgulbenkian",
+  "github": "calgulbenkian",
+  "date": "2026-10-18",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/438); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/438",
   "added_by": "DenysPiven"
  },
  {
@@ -754,6 +796,20 @@
   "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices starting from the table's 768-word code; checked with verify.py.",
   "link": "",
   "added_by": ""
+ },
+ {
+  "n": 45,
+  "d": 8,
+  "w": 7,
+  "size": 1913,
+  "previous": 1907,
+  "file": "codes/d8/a45.8.7.1913.txt",
+  "author": "calgulbenkian",
+  "github": "calgulbenkian",
+  "date": "2026-10-18",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/442); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/442",
+  "added_by": "DenysPiven"
  },
  {
   "n": 45,
@@ -991,6 +1047,20 @@
   "date": "2026-12-08",
   "method": "Emailed to A. E. Brouwer (2026-12-08, two codes); label Por. The table cell reads 60, but the linked code file (a30.14.14.62H) has 62 words with minimum distance 14. Code downloaded from the table and verified with verify.py.",
   "link": "https://aeb.win.tue.nl/codes/cwc/d14/a30.14.14.62H",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 75,
+  "d": 14,
+  "w": 8,
+  "size": 90,
+  "previous": 89,
+  "file": "codes/d14/a75.14.8.90.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-09",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1400); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1400",
   "added_by": "DenysPiven"
  }
 ]
