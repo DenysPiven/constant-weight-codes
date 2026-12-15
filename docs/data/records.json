@@ -532,6 +532,20 @@
   "added_by": ""
  },
  {
+  "n": 43,
+  "d": 6,
+  "w": 5,
+  "size": 1150,
+  "previous": 1083,
+  "file": "codes/d6/a43.6.5.1150.txt",
+  "author": "Denys Piven",
+  "github": "DenysPiven",
+  "date": "2026-12-15",
+  "method": "Whole-space iterated local search with candidate buckets (search/hunt3.c in this repository, 64-bit words), 5-minute slices: one slice started from the table's A(42,6,5) code (1030 words, label Can) with a zero coordinate appended and reached 1150; checked with verify.py.",
+  "link": "",
+  "added_by": ""
+ },
+ {
   "n": 49,
   "d": 6,
   "w": 6,
