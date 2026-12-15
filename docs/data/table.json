@@ -2593,15 +2593,15 @@
 "n": 37,
 "d": 4,
 "w": 5,
-"lo": 12516,
+"lo": 12518,
 "hi": 13120,
 "lsrc": [
-"Di"
+"Piv"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a37.4.5.12516H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a37.4.5.12518H",
 "recent": false,
 "long": true
 },
@@ -2713,7 +2713,7 @@
 "n": 40,
 "d": 4,
 "w": 5,
-"lo": 17504,
+"lo": 17513,
 "hi": 17784,
 "lsrc": [
 "Piv"
@@ -2721,7 +2721,7 @@
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a40.4.5.17504H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a40.4.5.17513H",
 "recent": false,
 "long": true
 },
@@ -2753,15 +2753,15 @@
 "n": 41,
 "d": 4,
 "w": 5,
-"lo": 19258,
+"lo": 19583,
 "hi": 20254,
 "lsrc": [
-"p"
+"Piv"
 ],
 "usrc": [
 "J"
 ],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a41.4.5.19583H",
 "recent": false,
 "long": true
 },
@@ -3151,15 +3151,15 @@
 "n": 51,
 "d": 4,
 "w": 5,
-"lo": 47460,
+"lo": 47797,
 "hi": 49980,
 "lsrc": [
-"Can"
+"Piv"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a51.4.5.47460H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a51.4.5.47797H",
 "recent": false,
 "long": true
 },
@@ -3391,7 +3391,7 @@
 "n": 57,
 "d": 4,
 "w": 5,
-"lo": 75727,
+"lo": 75729,
 "hi": 79002,
 "lsrc": [
 "Piv"
@@ -3399,7 +3399,7 @@
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a57.4.5.75727H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a57.4.5.75729H",
 "recent": false,
 "long": true
 },
@@ -3431,7 +3431,7 @@
 "n": 58,
 "d": 4,
 "w": 5,
-"lo": 80981,
+"lo": 80989,
 "hi": 83311,
 "lsrc": [
 "Piv"
@@ -3439,7 +3439,7 @@
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a58.4.5.80981H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a58.4.5.80989H",
 "recent": false,
 "long": true
 },
@@ -3633,7 +3633,7 @@
 "n": 63,
 "d": 4,
 "w": 5,
-"lo": 115337,
+"lo": 115341,
 "hi": 119133,
 "lsrc": [
 "Piv"
@@ -3641,7 +3641,7 @@
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a63.4.5.115337H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a63.4.5.115341H",
 "recent": false,
 "long": true
 },
@@ -5440,13 +5440,13 @@
 "n": 30,
 "d": 6,
 "w": 6,
-"lo": 1319,
+"lo": 1321,
 "hi": 1820,
 "lsrc": [
-"Car"
+"Piv"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a30.6.6.1319H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a30.6.6.1321H",
 "recent": false,
 "long": true
 },
@@ -5466,13 +5466,13 @@
 "n": 31,
 "d": 6,
 "w": 5,
-"lo": 372,
+"lo": 377,
 "hi": 415,
 "lsrc": [
-"c"
+"Piv"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/i31.5",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a31.6.5.377H",
 "recent": false,
 "long": true
 },
@@ -5746,13 +5746,13 @@
 "n": 38,
 "d": 6,
 "w": 5,
-"lo": 722,
+"lo": 736,
 "hi": 842,
 "lsrc": [
-"Por"
+"Piv"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a38.6.5.722H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a38.6.5.736H",
 "recent": false,
 "long": true
 },
@@ -6200,13 +6200,13 @@
 "n": 49,
 "d": 6,
 "w": 6,
-"lo": 10135,
+"lo": 10138,
 "hi": 13793,
 "lsrc": [
 "Piv"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a49.6.6.10135H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a49.6.6.10138H",
 "recent": false,
 "long": true
 },
@@ -8247,13 +8247,13 @@
 "n": 31,
 "d": 8,
 "w": 6,
-"lo": 161,
+"lo": 165,
 "hi": 217,
 "lsrc": [
-"Šim"
+"Piv"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a31.8.6.161",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a31.8.6.165",
 "recent": false,
 "long": true
 },
@@ -8275,15 +8275,15 @@
 "n": 31,
 "d": 8,
 "w": 8,
-"lo": 1366,
+"lo": 1376,
 "hi": 2638,
 "lsrc": [
-"Car"
+"Piv"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a31.8.8.1366H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a31.8.8.1376H",
 "recent": false,
 "long": true
 },
@@ -11486,15 +11486,15 @@
 "n": 32,
 "d": 10,
 "w": 15,
-"lo": 2635,
+"lo": 2666,
 "hi": 26361,
 "lsrc": [
-"g"
+"Her"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/i32.15",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a32.10.15.2666H",
 "recent": false
 },
 {
