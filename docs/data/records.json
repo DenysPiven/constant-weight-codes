@@ -423,6 +423,20 @@
   "n": 26,
   "d": 6,
   "w": 11,
+  "size": 12726,
+  "previous": 12724,
+  "file": "codes/d6/a26.6.11.12726.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-10",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1425); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1425",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 26,
+  "d": 6,
+  "w": 11,
   "size": 12727,
   "previous": 12724,
   "file": "codes/d6/a26.6.11.12727.txt",
@@ -655,6 +669,20 @@
   "date": "2026-12-04",
   "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1347); the search method is described there. Added here with a link to the original; verified with verify.py.",
   "link": "https://github.com/elder-plinius/V3R1T4S/pull/1347",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 27,
+  "d": 8,
+  "w": 12,
+  "size": 3401,
+  "previous": 3399,
+  "file": "codes/d8/a27.8.12.3401.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-13",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1449); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1449",
   "added_by": "DenysPiven"
  },
  {

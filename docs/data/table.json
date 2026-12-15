@@ -1,6 +1,6 @@
 {
 "source": "https://aeb.win.tue.nl/codes/Andw.html",
-"fetched": "2026-12-14",
+"fetched": "2026-12-15",
 "cells": [
 {
 "n": 6,
@@ -10477,15 +10477,15 @@
 "n": 24,
 "d": 10,
 "w": 10,
-"lo": 76,
+"lo": 77,
 "hi": 170,
 "lsrc": [
-"Mea"
+"She"
 ],
 "usrc": [
 "KKT"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a24.10.10.76H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a24.10.10.77H",
 "recent": false
 },
 {
@@ -10665,15 +10665,15 @@
 "n": 26,
 "d": 10,
 "w": 10,
-"lo": 130,
+"lo": 131,
 "hi": 397,
 "lsrc": [
-"c"
+"She"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/i26.10",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a26.10.10.131H",
 "recent": false
 },
 {
@@ -10777,15 +10777,15 @@
 "n": 27,
 "d": 10,
 "w": 10,
-"lo": 162,
+"lo": 169,
 "hi": 555,
 "lsrc": [
-"Nu"
+"She"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/i27.10",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a27.10.10.169H",
 "recent": false
 },
 {
@@ -13596,15 +13596,15 @@
 "n": 28,
 "d": 12,
 "w": 13,
-"lo": 112,
+"lo": 113,
 "hi": 244,
 "lsrc": [
-"g"
+"She"
 ],
 "usrc": [
 "KKT"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/i28.13",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a28.12.13.113H",
 "recent": true
 },
 {
@@ -13710,13 +13710,13 @@
 "n": 29,
 "d": 12,
 "w": 13,
-"lo": 155,
+"lo": 157,
 "hi": 441,
 "lsrc": [
-"Sta"
+"She"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a29.12.13.155H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a29.12.13.157H",
 "recent": false
 },
 {
