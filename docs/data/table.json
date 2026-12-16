@@ -1,6 +1,6 @@
 {
 "source": "https://aeb.win.tue.nl/codes/Andw.html",
-"fetched": "2026-12-15",
+"fetched": "2026-12-16",
 "cells": [
 {
 "n": 6,
@@ -8433,13 +8433,13 @@
 "n": 34,
 "d": 8,
 "w": 7,
-"lo": 623,
+"lo": 627,
 "hi": 1175,
 "lsrc": [
-"Por"
+"Joy"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a34.8.7.623H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a34.8.7.627H",
 "recent": false,
 "long": true
 },
@@ -8491,13 +8491,13 @@
 "n": 35,
 "d": 8,
 "w": 7,
-"lo": 682,
+"lo": 693,
 "hi": 1445,
 "lsrc": [
-"Por"
+"Joy"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a35.8.7.682H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a35.8.7.693H",
 "recent": false,
 "long": true
 },
