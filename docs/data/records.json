@@ -140,6 +140,20 @@
   "added_by": ""
  },
  {
+  "n": 25,
+  "d": 4,
+  "w": 6,
+  "size": 7956,
+  "previous": 7954,
+  "file": "codes/d4/a25.4.6.7956.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-15",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1502); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1502",
+  "added_by": "DenysPiven"
+ },
+ {
   "n": 28,
   "d": 4,
   "w": 6,
@@ -450,6 +464,34 @@
  {
   "n": 26,
   "d": 6,
+  "w": 11,
+  "size": 12741,
+  "previous": 12727,
+  "file": "codes/d6/a26.6.11.12741.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-13",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1460); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1460",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 26,
+  "d": 6,
+  "w": 12,
+  "size": 15131,
+  "previous": 15128,
+  "file": "codes/d6/a26.6.12.15131.txt",
+  "author": "Masoud",
+  "github": "masoud-al",
+  "date": "2026-12-14",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1495); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1495",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 26,
+  "d": 6,
   "w": 13,
   "size": 16378,
   "previous": 16254,
@@ -474,6 +516,20 @@
   "method": "Started from Brouwer's 8325-word code and ran twelve two-hour whole-space local searches with seeds 2161–2172 and a shared 32-bit conflict cache. CP-SAT repair expanded the union of 2429 distinct snapshots by releasing additional seed words and found a one-word improvement.",
   "link": "",
   "added_by": ""
+ },
+ {
+  "n": 27,
+  "d": 6,
+  "w": 9,
+  "size": 8328,
+  "previous": 8326,
+  "file": "codes/d6/a27.6.9.8328.txt",
+  "author": "Masoud",
+  "github": "masoud-al",
+  "date": "2026-12-14",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1496); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1496",
+  "added_by": "DenysPiven"
  },
  {
   "n": 27,
@@ -683,6 +739,20 @@
   "date": "2026-12-13",
   "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1449); the search method is described there. Added here with a link to the original; verified with verify.py.",
   "link": "https://github.com/elder-plinius/V3R1T4S/pull/1449",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 27,
+  "d": 8,
+  "w": 12,
+  "size": 3425,
+  "previous": 3401,
+  "file": "codes/d8/a27.8.12.3425.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-14",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1501); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1501",
   "added_by": "DenysPiven"
  },
  {
