@@ -478,6 +478,20 @@
  {
   "n": 26,
   "d": 6,
+  "w": 11,
+  "size": 12750,
+  "previous": 12741,
+  "file": "codes/d6/a26.6.11.12750.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-19",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1517); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1517",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 26,
+  "d": 6,
   "w": 12,
   "size": 15131,
   "previous": 15128,
@@ -487,6 +501,20 @@
   "date": "2026-12-14",
   "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1495); the search method is described there. Added here with a link to the original; verified with verify.py.",
   "link": "https://github.com/elder-plinius/V3R1T4S/pull/1495",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 26,
+  "d": 6,
+  "w": 12,
+  "size": 15132,
+  "previous": 15131,
+  "file": "codes/d6/a26.6.12.15132.txt",
+  "author": "Masoud",
+  "github": "masoud-al",
+  "date": "2026-12-19",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1518); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1518",
   "added_by": "DenysPiven"
  },
  {
@@ -672,6 +700,20 @@
   "added_by": "DenysPiven"
  },
  {
+  "n": 26,
+  "d": 8,
+  "w": 12,
+  "size": 3140,
+  "previous": 3108,
+  "file": "codes/d8/a26.8.12.3140.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-18",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1510); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1510",
+  "added_by": "DenysPiven"
+ },
+ {
   "n": 27,
   "d": 8,
   "w": 10,
@@ -837,6 +879,34 @@
   "date": "2026-12-07",
   "method": "Emailed to A. E. Brouwer (2026-12-07, 4 new codes; A(28,8,9) submitted 2026-12-08); listed in the table with label Fra. Iterated local search from the table's code or a neighbouring cell (https://github.com/thibaud360/constant-weight-codes). Code downloaded from the table and verified with verify.py.",
   "link": "https://aeb.win.tue.nl/codes/cwc/d8/a28.8.11.3842H",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 28,
+  "d": 8,
+  "w": 11,
+  "size": 3888,
+  "previous": 3842,
+  "file": "codes/d8/a28.8.11.3888.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-18",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1509); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1509",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 28,
+  "d": 8,
+  "w": 12,
+  "size": 4965,
+  "previous": 4962,
+  "file": "codes/d8/a28.8.12.4965.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2026-12-18",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1511); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1511",
   "added_by": "DenysPiven"
  },
  {
