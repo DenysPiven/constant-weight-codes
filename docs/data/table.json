@@ -1,6 +1,6 @@
 {
 "source": "https://aeb.win.tue.nl/codes/Andw.html",
-"fetched": "2026-12-20",
+"fetched": "2026-12-22",
 "cells": [
 {
 "n": 6,
@@ -4834,13 +4834,13 @@
 "n": 25,
 "d": 6,
 "w": 11,
-"lo": 8761,
+"lo": 8817,
 "hi": 24630,
 "lsrc": [
-"Piv"
+"Smi"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a25.6.11.8761H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a25.6.11.8817H",
 "recent": false
 },
 {
@@ -4949,30 +4949,30 @@
 "n": 26,
 "d": 6,
 "w": 11,
-"lo": 12724,
+"lo": 13887,
 "hi": 42017,
 "lsrc": [
-"Ali"
+"Smi"
 ],
 "usrc": [
 "Mo"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.11.12724H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.11.13887H",
 "recent": false
 },
 {
 "n": 26,
 "d": 6,
 "w": 12,
-"lo": 15128,
+"lo": 15754,
 "hi": 50169,
 "lsrc": [
-"Sma"
+"Smi"
 ],
 "usrc": [
 "S"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.12.15128H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.12.15754H",
 "recent": false
 },
 {
