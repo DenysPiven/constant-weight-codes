@@ -1,6 +1,6 @@
 {
 "source": "https://aeb.win.tue.nl/codes/Andw.html",
-"fetched": "2026-12-26",
+"fetched": "2026-12-28",
 "cells": [
 {
 "n": 6,
@@ -573,30 +573,30 @@
 "n": 18,
 "d": 4,
 "w": 6,
-"lo": 1260,
+"lo": 1275,
 "hi": 1428,
 "lsrc": [
-"g"
+"Por"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/i18.6",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a18.4.6.1275H",
 "recent": false
 },
 {
 "n": 18,
 "d": 4,
 "w": 7,
-"lo": 2042,
+"lo": 2163,
 "hi": 2448,
 "lsrc": [
-"p"
+"Ata"
 ],
 "usrc": [
 "J"
 ],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a18.4.7.2163H",
 "recent": false
 },
 {
@@ -685,30 +685,30 @@
 "n": 19,
 "d": 4,
 "w": 7,
-"lo": 3172,
+"lo": 3317,
 "hi": 3876,
 "lsrc": [
-"p"
+"Ata"
 ],
 "usrc": [
 "J"
 ],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a19.4.7.3317H",
 "recent": false
 },
 {
 "n": 19,
 "d": 4,
 "w": 8,
-"lo": 4708,
+"lo": 4983,
 "hi": 5814,
 "lsrc": [
-"Di"
+"Por"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a19.4.8.4708H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a19.4.8.4983H",
 "recent": false
 },
 {
@@ -797,15 +797,15 @@
 "n": 20,
 "d": 4,
 "w": 8,
-"lo": 7830,
+"lo": 8280,
 "hi": 9690,
 "lsrc": [
-"BHLÖ"
+"Por"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/i20.8",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a20.4.8.8280H",
 "recent": false
 },
 {
@@ -1021,15 +1021,15 @@
 "n": 22,
 "d": 4,
 "w": 8,
-"lo": 16572,
+"lo": 16654,
 "hi": 20674,
 "lsrc": [
-"Piv"
+"Por"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a22.4.8.16572H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a22.4.8.16654H",
 "recent": false
 },
 {
@@ -1228,15 +1228,15 @@
 "n": 24,
 "d": 4,
 "w": 5,
-"lo": 1932,
+"lo": 1948,
 "hi": 2011,
 "lsrc": [
-"Ali"
+"Por"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a24.4.5.1932H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a24.4.5.1948H",
 "recent": false
 },
 {
@@ -2593,15 +2593,15 @@
 "n": 37,
 "d": 4,
 "w": 5,
-"lo": 12518,
+"lo": 12562,
 "hi": 13120,
 "lsrc": [
-"Piv"
+"Ata"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a37.4.5.12518H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a37.4.5.12562H",
 "recent": false,
 "long": true
 },
@@ -2633,15 +2633,15 @@
 "n": 38,
 "d": 4,
 "w": 5,
-"lo": 13737,
+"lo": 14023,
 "hi": 14341,
 "lsrc": [
-"Ad"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a38.4.5.13737H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a38.4.5.14023H",
 "recent": false,
 "long": true
 },
@@ -2833,15 +2833,15 @@
 "n": 43,
 "d": 4,
 "w": 5,
-"lo": 23478,
+"lo": 23640,
 "hi": 24561,
 "lsrc": [
-"g"
+"Joy"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/i43.5",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a43.4.5.23640H",
 "recent": false,
 "long": true
 },
@@ -3391,15 +3391,15 @@
 "n": 57,
 "d": 4,
 "w": 5,
-"lo": 75729,
+"lo": 75745,
 "hi": 79002,
 "lsrc": [
-"Piv"
+"Joy"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d4/a57.4.5.75729H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d4/a57.4.5.75745H",
 "recent": false,
 "long": true
 },
@@ -4360,13 +4360,13 @@
 "n": 21,
 "d": 6,
 "w": 7,
-"lo": 571,
+"lo": 576,
 "hi": 828,
 "lsrc": [
-"Mea"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a21.6.7.571H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a21.6.7.576H",
 "recent": false
 },
 {
@@ -4704,13 +4704,13 @@
 "n": 24,
 "d": 6,
 "w": 10,
-"lo": 4301,
+"lo": 4312,
 "hi": 12186,
 "lsrc": [
-"Moe"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a24.6.10.4301H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a24.6.10.4312H",
 "recent": false
 },
 {
@@ -4795,26 +4795,26 @@
 "n": 25,
 "d": 6,
 "w": 8,
-"lo": 2649,
+"lo": 2656,
 "hi": 5581,
 "lsrc": [
-"Car"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a25.6.8.2649H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a25.6.8.2656H",
 "recent": false
 },
 {
 "n": 25,
 "d": 6,
 "w": 9,
-"lo": 4260,
+"lo": 4317,
 "hi": 12620,
 "lsrc": [
-"sb"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a25.6.9.4260H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a25.6.9.4317H",
 "recent": true
 },
 {
@@ -4834,13 +4834,13 @@
 "n": 25,
 "d": 6,
 "w": 11,
-"lo": 8818,
+"lo": 8867,
 "hi": 24630,
 "lsrc": [
-"Ban"
+"Mea"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a25.6.11.8818H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a25.6.11.8867H",
 "recent": false
 },
 {
@@ -4910,13 +4910,13 @@
 "n": 26,
 "d": 6,
 "w": 8,
-"lo": 3604,
+"lo": 3612,
 "hi": 7891,
 "lsrc": [
-"Piv"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.8.3604H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.8.3612H",
 "recent": false
 },
 {
@@ -4936,28 +4936,28 @@
 "n": 26,
 "d": 6,
 "w": 10,
-"lo": 9025,
+"lo": 9264,
 "hi": 28893,
 "lsrc": [
-"Dz"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.10.9025H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.10.9264H",
 "recent": false
 },
 {
 "n": 26,
 "d": 6,
 "w": 11,
-"lo": 13887,
+"lo": 13926,
 "hi": 42017,
 "lsrc": [
-"Smi"
+"Mea"
 ],
 "usrc": [
 "Mo"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.11.13887H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.11.13926H",
 "recent": false
 },
 {
@@ -4979,13 +4979,13 @@
 "n": 26,
 "d": 6,
 "w": 13,
-"lo": 16378,
+"lo": 16506,
 "hi": 61174,
 "lsrc": [
-"Piv"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.13.16378H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a26.6.13.16506H",
 "recent": false
 },
 {
@@ -5042,13 +5042,13 @@
 "n": 27,
 "d": 6,
 "w": 8,
-"lo": 4831,
+"lo": 4834,
 "hi": 10027,
 "lsrc": [
-"Car"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a27.6.8.4831H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a27.6.8.4834H",
 "recent": false
 },
 {
@@ -5068,13 +5068,13 @@
 "n": 27,
 "d": 6,
 "w": 10,
-"lo": 13338,
+"lo": 13419,
 "hi": 43529,
 "lsrc": [
-"Dz"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a27.6.10.13338H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a27.6.10.13419H",
 "recent": false
 },
 {
@@ -5150,13 +5150,13 @@
 "n": 28,
 "d": 6,
 "w": 6,
-"lo": 1174,
+"lo": 1176,
 "hi": 1306,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a28.6.6.1174H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a28.6.6.1176H",
 "recent": false
 },
 {
@@ -5176,39 +5176,39 @@
 "n": 28,
 "d": 6,
 "w": 8,
-"lo": 6360,
+"lo": 6367,
 "hi": 12285,
 "lsrc": [
-"Piv"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a28.6.8.6360H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a28.6.8.6367H",
 "recent": false
 },
 {
 "n": 28,
 "d": 6,
 "w": 9,
-"lo": 11388,
+"lo": 11498,
 "hi": 31195,
 "lsrc": [
-"Dz"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a28.6.9.11388H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a28.6.9.11498H",
 "recent": false
 },
 {
 "n": 28,
 "d": 6,
 "w": 10,
-"lo": 19227,
+"lo": 19344,
 "hi": 63756,
 "lsrc": [
-"Hor"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a28.6.10.19227H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a28.6.10.19344H",
 "recent": false
 },
 {
@@ -5297,39 +5297,39 @@
 "n": 29,
 "d": 6,
 "w": 6,
-"lo": 1207,
+"lo": 1222,
 "hi": 1459,
 "lsrc": [
-"Mea"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a29.6.6.1207H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a29.6.6.1222H",
 "recent": false
 },
 {
 "n": 29,
 "d": 6,
 "w": 7,
-"lo": 4689,
+"lo": 4693,
 "hi": 5410,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a29.6.7.4689H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a29.6.7.4693H",
 "recent": false
 },
 {
 "n": 29,
 "d": 6,
 "w": 8,
-"lo": 8151,
-"hi": 8151,
+"lo": 8197,
+"hi": 8197,
 "lsrc": [
-"Car"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a29.6.8.8151H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a29.6.8.8197H",
 "recent": false
 },
 {
@@ -5440,13 +5440,13 @@
 "n": 30,
 "d": 6,
 "w": 6,
-"lo": 1321,
+"lo": 1341,
 "hi": 1820,
 "lsrc": [
-"Piv"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a30.6.6.1321H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a30.6.6.1341H",
 "recent": false,
 "long": true
 },
@@ -5466,13 +5466,13 @@
 "n": 31,
 "d": 6,
 "w": 5,
-"lo": 377,
+"lo": 382,
 "hi": 415,
 "lsrc": [
-"Piv"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a31.6.5.377H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a31.6.5.382H",
 "recent": false,
 "long": true
 },
@@ -5480,13 +5480,13 @@
 "n": 31,
 "d": 6,
 "w": 6,
-"lo": 1457,
+"lo": 1467,
 "hi": 2015,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/i31.6",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a31.6.6.1467H",
 "recent": false,
 "long": true
 },
@@ -5600,13 +5600,13 @@
 "n": 34,
 "d": 6,
 "w": 6,
-"lo": 2056,
+"lo": 2068,
 "hi": 2992,
 "lsrc": [
-"Can"
+"Por"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a34.6.6.2056H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a34.6.6.2068H",
 "recent": false,
 "long": true
 },
@@ -5626,13 +5626,13 @@
 "n": 35,
 "d": 6,
 "w": 5,
-"lo": 592,
+"lo": 605,
 "hi": 644,
 "lsrc": [
-"She"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a35.6.5.592H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a35.6.5.605H",
 "recent": false,
 "long": true
 },
@@ -5666,13 +5666,13 @@
 "n": 36,
 "d": 6,
 "w": 5,
-"lo": 631,
+"lo": 636,
 "hi": 691,
 "lsrc": [
-"Hu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a36.6.5.631H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a36.6.5.636H",
 "recent": false,
 "long": true
 },
@@ -5680,13 +5680,13 @@
 "n": 36,
 "d": 6,
 "w": 6,
-"lo": 2674,
+"lo": 2760,
 "hi": 3864,
 "lsrc": [
-"Di"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a36.6.6.2674H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a36.6.6.2760H",
 "recent": false,
 "long": true
 },
@@ -5720,13 +5720,13 @@
 "n": 37,
 "d": 6,
 "w": 6,
-"lo": 3108,
+"lo": 3241,
 "hi": 4261,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/i37.6",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a37.6.6.3241H",
 "recent": false,
 "long": true
 },
@@ -5746,13 +5746,13 @@
 "n": 38,
 "d": 6,
 "w": 5,
-"lo": 740,
+"lo": 756,
 "hi": 842,
 "lsrc": [
-"She"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a38.6.5.740H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a38.6.5.756H",
 "recent": false,
 "long": true
 },
@@ -5760,13 +5760,13 @@
 "n": 38,
 "d": 6,
 "w": 6,
-"lo": 3363,
+"lo": 3617,
 "hi": 4636,
 "lsrc": [
-"Can"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a38.6.6.3363H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a38.6.6.3617H",
 "recent": false,
 "long": true
 },
@@ -5800,13 +5800,13 @@
 "n": 39,
 "d": 6,
 "w": 6,
-"lo": 3822,
+"lo": 4094,
 "hi": 5473,
 "lsrc": [
-"g"
+"Ata"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/i39.6",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a39.6.6.4094H",
 "recent": false,
 "long": true
 },
@@ -5840,13 +5840,13 @@
 "n": 40,
 "d": 6,
 "w": 6,
-"lo": 4212,
+"lo": 4318,
 "hi": 5926,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/i40.6",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a40.6.6.4318H",
 "recent": false,
 "long": true
 },
@@ -5866,13 +5866,13 @@
 "n": 41,
 "d": 6,
 "w": 5,
-"lo": 943,
+"lo": 970,
 "hi": 1066,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/i41.5",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a41.6.5.970H",
 "recent": false,
 "long": true
 },
@@ -5920,13 +5920,13 @@
 "n": 42,
 "d": 6,
 "w": 6,
-"lo": 5161,
+"lo": 5221,
 "hi": 7462,
 "lsrc": [
-"Di"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a42.6.6.5161H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a42.6.6.5221H",
 "recent": false,
 "long": true
 },
@@ -6000,13 +6000,13 @@
 "n": 44,
 "d": 6,
 "w": 6,
-"lo": 6020,
+"lo": 6321,
 "hi": 8572,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/i44.6",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a44.6.6.6321H",
 "recent": false,
 "long": true
 },
@@ -6040,13 +6040,13 @@
 "n": 45,
 "d": 6,
 "w": 6,
-"lo": 6840,
+"lo": 7003,
 "hi": 9832,
 "lsrc": [
-"MS2"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a45.6.6.6840H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a45.6.6.7003H",
 "recent": false,
 "long": true
 },
@@ -6080,13 +6080,13 @@
 "n": 46,
 "d": 6,
 "w": 6,
-"lo": 7602,
+"lo": 7704,
 "hi": 10626,
 "lsrc": [
-"Sma"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a46.6.6.7602H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a46.6.6.7704H",
 "recent": false,
 "long": true
 },
@@ -6106,13 +6106,13 @@
 "n": 47,
 "d": 6,
 "w": 5,
-"lo": 1394,
+"lo": 1413,
 "hi": 1607,
 "lsrc": [
-"Ha"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a47.6.5.1394H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a47.6.5.1413H",
 "recent": false,
 "long": true
 },
@@ -6186,13 +6186,13 @@
 "n": 49,
 "d": 6,
 "w": 5,
-"lo": 1617,
+"lo": 1620,
 "hi": 1764,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/i49.5",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a49.6.5.1620H",
 "recent": false,
 "long": true
 },
@@ -6200,13 +6200,13 @@
 "n": 49,
 "d": 6,
 "w": 6,
-"lo": 10138,
+"lo": 10160,
 "hi": 13793,
 "lsrc": [
-"Piv"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a49.6.6.10138H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a49.6.6.10160H",
 "recent": false,
 "long": true
 },
@@ -6226,13 +6226,13 @@
 "n": 50,
 "d": 6,
 "w": 5,
-"lo": 1760,
+"lo": 1761,
 "hi": 1960,
 "lsrc": [
-"Can"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a50.6.5.1760H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a50.6.5.1761H",
 "recent": false,
 "long": true
 },
@@ -6306,13 +6306,13 @@
 "n": 52,
 "d": 6,
 "w": 5,
-"lo": 1976,
+"lo": 2060,
 "hi": 2121,
 "lsrc": [
-"Can"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a52.6.5.1976H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a52.6.5.2060H",
 "recent": false,
 "long": true
 },
@@ -6320,13 +6320,13 @@
 "n": 52,
 "d": 6,
 "w": 6,
-"lo": 12713,
+"lo": 12812,
 "hi": 17680,
 "lsrc": [
-"Piv"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a52.6.6.12713H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a52.6.6.12812H",
 "recent": false,
 "long": true
 },
@@ -6346,13 +6346,13 @@
 "n": 53,
 "d": 6,
 "w": 5,
-"lo": 2145,
+"lo": 2201,
 "hi": 2341,
 "lsrc": [
-"Can"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a53.6.5.2145H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a53.6.5.2201H",
 "recent": false,
 "long": true
 },
@@ -6360,13 +6360,13 @@
 "n": 53,
 "d": 6,
 "w": 6,
-"lo": 13780,
+"lo": 14040,
 "hi": 18735,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/i53.6",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a53.6.6.14040H",
 "recent": false,
 "long": true
 },
@@ -6386,13 +6386,13 @@
 "n": 54,
 "d": 6,
 "w": 5,
-"lo": 2255,
+"lo": 2277,
 "hi": 2430,
 "lsrc": [
-"Pat"
+"Ata"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a54.6.5.2255H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a54.6.5.2277H",
 "recent": false,
 "long": true
 },
@@ -6400,13 +6400,13 @@
 "n": 54,
 "d": 6,
 "w": 6,
-"lo": 14723,
+"lo": 15795,
 "hi": 21069,
 "lsrc": [
-"Sma"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a54.6.6.14723H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a54.6.6.15795H",
 "recent": false,
 "long": true
 },
@@ -6440,13 +6440,13 @@
 "n": 55,
 "d": 6,
 "w": 6,
-"lo": 16116,
+"lo": 16731,
 "hi": 22275,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a55.6.6.16116H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a55.6.6.16731H",
 "recent": false,
 "long": true
 },
@@ -6466,13 +6466,13 @@
 "n": 56,
 "d": 6,
 "w": 5,
-"lo": 2502,
+"lo": 2520,
 "hi": 2755,
 "lsrc": [
-"Can"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a56.6.5.2502H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a56.6.5.2520H",
 "recent": false,
 "long": true
 },
@@ -6480,13 +6480,13 @@
 "n": 56,
 "d": 6,
 "w": 6,
-"lo": 18046,
+"lo": 18135,
 "hi": 23510,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/a56.6.6.18046H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a56.6.6.18135H",
 "recent": false,
 "long": true
 },
@@ -6520,13 +6520,13 @@
 "n": 57,
 "d": 6,
 "w": 6,
-"lo": 20167,
+"lo": 20168,
 "hi": 26172,
 "lsrc": [
-"s"
+"Kr"
 ],
 "usrc": [],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a57.6.6.20168H",
 "recent": false,
 "long": true
 },
@@ -6546,13 +6546,13 @@
 "n": 58,
 "d": 6,
 "w": 5,
-"lo": 2736,
+"lo": 2842,
 "hi": 2969,
 "lsrc": [
-"Can"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d6/i58.5",
+"link": "https://aeb.win.tue.nl/codes/cwc/d6/a58.6.5.2842H",
 "recent": false,
 "long": true
 },
@@ -7755,41 +7755,41 @@
 "n": 26,
 "d": 8,
 "w": 7,
-"lo": 264,
+"lo": 265,
 "hi": 371,
 "lsrc": [
-"E"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a26.8.7.264H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a26.8.7.265H",
 "recent": false
 },
 {
 "n": 26,
 "d": 8,
 "w": 8,
-"lo": 763,
+"lo": 764,
 "hi": 1066,
 "lsrc": [
-"R"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a26.8.8.763H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a26.8.8.764H",
 "recent": false
 },
 {
 "n": 26,
 "d": 8,
 "w": 9,
-"lo": 890,
+"lo": 891,
 "hi": 1901,
 "lsrc": [
-"E"
+"Mea"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a26.8.9.890H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a26.8.9.891H",
 "recent": false
 },
 {
@@ -7826,15 +7826,15 @@
 "n": 26,
 "d": 8,
 "w": 12,
-"lo": 3111,
+"lo": 3140,
 "hi": 6741,
 "lsrc": [
-"Ban"
+"Mea"
 ],
 "usrc": [
 "S"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a26.8.12.3111H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a26.8.12.3140H",
 "recent": false
 },
 {
@@ -7895,13 +7895,13 @@
 "n": 27,
 "d": 8,
 "w": 8,
-"lo": 780,
+"lo": 783,
 "hi": 1252,
 "lsrc": [
-"Mea"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a27.8.8.780H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a27.8.8.783H",
 "recent": false
 },
 {
@@ -7951,30 +7951,30 @@
 "n": 27,
 "d": 8,
 "w": 12,
-"lo": 3408,
+"lo": 3519,
 "hi": 10460,
 "lsrc": [
-"Ban"
+"Ata"
 ],
 "usrc": [
 "KT"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a27.8.12.3408H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a27.8.12.3519H",
 "recent": false
 },
 {
 "n": 27,
 "d": 8,
 "w": 13,
-"lo": 4094,
+"lo": 4102,
 "hi": 11897,
 "lsrc": [
-"Nu"
+"Kr"
 ],
 "usrc": [
 "KKT"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/i27.13",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a27.8.13.4102H",
 "recent": false
 },
 {
@@ -8057,30 +8057,30 @@
 "n": 28,
 "d": 8,
 "w": 11,
-"lo": 3842,
+"lo": 3888,
 "hi": 11896,
 "lsrc": [
-"Fra"
+"Mea"
 ],
 "usrc": [
 "KT"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a28.8.11.3842H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a28.8.11.3888H",
 "recent": false
 },
 {
 "n": 28,
 "d": 8,
 "w": 12,
-"lo": 4962,
+"lo": 4968,
 "hi": 17008,
 "lsrc": [
-"Pl"
+"Mea"
 ],
 "usrc": [
 "KT"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a28.8.12.4962H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a28.8.12.4968H",
 "recent": false
 },
 {
@@ -8145,13 +8145,13 @@
 "n": 29,
 "d": 8,
 "w": 7,
-"lo": 374,
+"lo": 378,
 "hi": 617,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a29.8.7.374H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a29.8.7.378H",
 "recent": false,
 "long": true
 },
@@ -8159,15 +8159,15 @@
 "n": 29,
 "d": 8,
 "w": 8,
-"lo": 1069,
+"lo": 1070,
 "hi": 1957,
 "lsrc": [
-"Hu"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a29.8.8.1069H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a29.8.8.1070H",
 "recent": false,
 "long": true
 },
@@ -8203,13 +8203,13 @@
 "n": 30,
 "d": 8,
 "w": 7,
-"lo": 414,
+"lo": 423,
 "hi": 681,
 "lsrc": [
-"Por"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a30.8.7.414H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a30.8.7.423H",
 "recent": false,
 "long": true
 },
@@ -8217,15 +8217,15 @@
 "n": 30,
 "d": 8,
 "w": 8,
-"lo": 1178,
+"lo": 1179,
 "hi": 2313,
 "lsrc": [
-"Car"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a30.8.8.1178H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a30.8.8.1179H",
 "recent": false,
 "long": true
 },
@@ -8275,15 +8275,15 @@
 "n": 31,
 "d": 8,
 "w": 8,
-"lo": 1377,
+"lo": 1379,
 "hi": 2638,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a31.8.8.1377H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a31.8.8.1379H",
 "recent": false,
 "long": true
 },
@@ -8617,15 +8617,15 @@
 "n": 37,
 "d": 8,
 "w": 8,
-"lo": 2860,
+"lo": 2862,
 "hi": 7492,
 "lsrc": [
-"Lin"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a37.8.8.2860H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a37.8.8.2862H",
 "recent": false,
 "long": true
 },
@@ -8633,13 +8633,13 @@
 "n": 38,
 "d": 8,
 "w": 5,
-"lo": 66,
+"lo": 67,
 "hi": 68,
 "lsrc": [
-"Sa"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a38.8.5.66",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a38.8.5.67",
 "recent": false,
 "long": true
 },
@@ -8661,13 +8661,13 @@
 "n": 38,
 "d": 8,
 "w": 7,
-"lo": 1060,
+"lo": 1080,
 "hi": 1905,
 "lsrc": [
-"Ban"
+"Ata"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a38.8.7.1060H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a38.8.7.1080H",
 "recent": false,
 "long": true
 },
@@ -8675,15 +8675,15 @@
 "n": 38,
 "d": 8,
 "w": 8,
-"lo": 3106,
+"lo": 3477,
 "hi": 8436,
 "lsrc": [
-"Car"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a38.8.8.3106H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a38.8.8.3477H",
 "recent": false,
 "long": true
 },
@@ -8719,13 +8719,13 @@
 "n": 39,
 "d": 8,
 "w": 7,
-"lo": 1247,
+"lo": 1266,
 "hi": 2289,
 "lsrc": [
-"Gh"
+"Ata"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a39.8.7.1247H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a39.8.7.1266H",
 "recent": false,
 "long": true
 },
@@ -8733,15 +8733,15 @@
 "n": 39,
 "d": 8,
 "w": 8,
-"lo": 3424,
+"lo": 4332,
 "hi": 9286,
 "lsrc": [
-"Lin"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a39.8.8.3424H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a39.8.8.4332H",
 "recent": false,
 "long": true
 },
@@ -8777,13 +8777,13 @@
 "n": 40,
 "d": 8,
 "w": 7,
-"lo": 1324,
+"lo": 1512,
 "hi": 2525,
 "lsrc": [
 "Por"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a40.8.7.1324H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a40.8.7.1512H",
 "recent": false,
 "long": true
 },
@@ -8791,15 +8791,15 @@
 "n": 40,
 "d": 8,
 "w": 8,
-"lo": 4267,
+"lo": 5415,
 "hi": 11445,
 "lsrc": [
-"Sma"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a40.8.8.4267H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a40.8.8.5415H",
 "recent": false,
 "long": true
 },
@@ -8835,13 +8835,13 @@
 "n": 41,
 "d": 8,
 "w": 7,
-"lo": 1410,
+"lo": 1851,
 "hi": 2729,
 "lsrc": [
-"Ban"
+"Ata"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a41.8.7.1410H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a41.8.7.1851H",
 "recent": false,
 "long": true
 },
@@ -8849,15 +8849,15 @@
 "n": 41,
 "d": 8,
 "w": 8,
-"lo": 4510,
+"lo": 5515,
 "hi": 12940,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/i41.8",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a41.8.8.5515H",
 "recent": false,
 "long": true
 },
@@ -8893,13 +8893,13 @@
 "n": 42,
 "d": 8,
 "w": 7,
-"lo": 1504,
+"lo": 2109,
 "hi": 2952,
 "lsrc": [
-"Por"
+"Ata"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a42.8.7.1504H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a42.8.7.2109H",
 "recent": false,
 "long": true
 },
@@ -8907,15 +8907,15 @@
 "n": 42,
 "d": 8,
 "w": 8,
-"lo": 5391,
+"lo": 6509,
 "hi": 14327,
 "lsrc": [
-"Hu"
+"Por"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a42.8.8.5391H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a42.8.8.6509H",
 "recent": false,
 "long": true
 },
@@ -8949,13 +8949,13 @@
 "n": 43,
 "d": 8,
 "w": 7,
-"lo": 1620,
+"lo": 2250,
 "hi": 3526,
 "lsrc": [
 "Por"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a43.8.7.1620H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a43.8.7.2250H",
 "recent": false,
 "long": true
 },
@@ -8963,15 +8963,15 @@
 "n": 43,
 "d": 8,
 "w": 8,
-"lo": 6453,
+"lo": 7451,
 "hi": 15867,
 "lsrc": [
-"Ban"
+"Por"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a43.8.8.6453H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a43.8.8.7451H",
 "recent": false,
 "long": true
 },
@@ -8993,13 +8993,13 @@
 "n": 44,
 "d": 8,
 "w": 6,
-"lo": 578,
+"lo": 580,
 "hi": 630,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a44.8.6.578H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a44.8.6.580H",
 "recent": false,
 "long": true
 },
@@ -9007,13 +9007,13 @@
 "n": 44,
 "d": 8,
 "w": 7,
-"lo": 1806,
+"lo": 2497,
 "hi": 3784,
 "lsrc": [
-"g"
+"Por"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/i44.7",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a44.8.7.2497H",
 "recent": false,
 "long": true
 },
@@ -9021,15 +9021,15 @@
 "n": 44,
 "d": 8,
 "w": 8,
-"lo": 7752,
+"lo": 8175,
 "hi": 19393,
 "lsrc": [
-"Hu"
+"Por"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a44.8.8.7752H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a44.8.8.8175H",
 "recent": false,
 "long": true
 },
@@ -9065,13 +9065,13 @@
 "n": 45,
 "d": 8,
 "w": 7,
-"lo": 1989,
+"lo": 2577,
 "hi": 4050,
 "lsrc": [
-"Pr"
+"Por"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a45.8.7.1989H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a45.8.7.2577H",
 "recent": false,
 "long": true
 },
@@ -9079,15 +9079,15 @@
 "n": 45,
 "d": 8,
 "w": 8,
-"lo": 8318,
+"lo": 9099,
 "hi": 21285,
 "lsrc": [
-"Ban"
+"Por"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a45.8.8.8318H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a45.8.8.9099H",
 "recent": false,
 "long": true
 },
@@ -9123,13 +9123,11 @@
 "n": 46,
 "d": 8,
 "w": 7,
-"lo": 2294,
+"lo": 2577,
 "hi": 4337,
-"lsrc": [
-"Pr"
-],
+"lsrc": [],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a46.8.7.2294H",
+"link": "",
 "recent": false,
 "long": true
 },
@@ -9327,13 +9325,13 @@
 "n": 50,
 "d": 8,
 "w": 6,
-"lo": 769,
+"lo": 800,
 "hi": 966,
 "lsrc": [
-"Hu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a50.8.6.769H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a50.8.6.800H",
 "recent": false,
 "long": true
 },
@@ -9383,13 +9381,13 @@
 "n": 51,
 "d": 8,
 "w": 7,
-"lo": 3826,
+"lo": 3829,
 "hi": 7038,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a51.8.7.3826H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a51.8.7.3829H",
 "recent": false,
 "long": true
 },
@@ -9425,13 +9423,13 @@
 "n": 52,
 "d": 8,
 "w": 7,
-"lo": 4025,
+"lo": 4123,
 "hi": 7577,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a52.8.7.4025H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a52.8.7.4123H",
 "recent": false,
 "long": true
 },
@@ -9439,11 +9437,13 @@
 "n": 53,
 "d": 8,
 "w": 5,
-"lo": 133,
+"lo": 136,
 "hi": 136,
-"lsrc": [],
+"lsrc": [
+"Kr"
+],
 "usrc": [],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a53.8.5.136H",
 "recent": false,
 "long": true
 },
@@ -9451,13 +9451,13 @@
 "n": 53,
 "d": 8,
 "w": 6,
-"lo": 895,
+"lo": 907,
 "hi": 1095,
 "lsrc": [
-"Ha"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a53.8.6.895H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a53.8.6.907H",
 "recent": false,
 "long": true
 },
@@ -9465,13 +9465,13 @@
 "n": 53,
 "d": 8,
 "w": 7,
-"lo": 4261,
+"lo": 4319,
 "hi": 8003,
 "lsrc": [
-"Pr"
+"Ata"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a53.8.7.4261H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a53.8.7.4319H",
 "recent": false,
 "long": true
 },
@@ -9493,11 +9493,13 @@
 "n": 54,
 "d": 8,
 "w": 6,
-"lo": 1001,
+"lo": 1004,
 "hi": 1224,
-"lsrc": [],
+"lsrc": [
+"Kr"
+],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a54.8.6.1001H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a54.8.6.1004H",
 "recent": false,
 "long": true
 },
@@ -9533,11 +9535,13 @@
 "n": 55,
 "d": 8,
 "w": 6,
-"lo": 1117,
+"lo": 1119,
 "hi": 1283,
-"lsrc": [],
+"lsrc": [
+"Kr"
+],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a55.8.6.1117H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a55.8.6.1119H",
 "recent": false,
 "long": true
 },
@@ -9573,13 +9577,13 @@
 "n": 56,
 "d": 8,
 "w": 6,
-"lo": 1167,
+"lo": 1170,
 "hi": 1334,
 "lsrc": [
-"Ha"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a56.8.6.1167H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a56.8.6.1170H",
 "recent": false,
 "long": true
 },
@@ -9587,13 +9591,13 @@
 "n": 56,
 "d": 8,
 "w": 7,
-"lo": 5923,
+"lo": 5951,
 "hi": 10264,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a56.8.7.5923H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a56.8.7.5951H",
 "recent": false,
 "long": true
 },
@@ -9615,11 +9619,13 @@
 "n": 57,
 "d": 8,
 "w": 6,
-"lo": 1199,
+"lo": 1203,
 "hi": 1377,
-"lsrc": [],
+"lsrc": [
+"Kr"
+],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a57.8.6.1199H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a57.8.6.1203H",
 "recent": false,
 "long": true
 },
@@ -9627,13 +9633,13 @@
 "n": 57,
 "d": 8,
 "w": 7,
-"lo": 6239,
+"lo": 6287,
 "hi": 10862,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a57.8.7.6239H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a57.8.7.6287H",
 "recent": false,
 "long": true
 },
@@ -9655,13 +9661,13 @@
 "n": 58,
 "d": 8,
 "w": 6,
-"lo": 1236,
+"lo": 1238,
 "hi": 1527,
 "lsrc": [
-"Sma"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a58.8.6.1236H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a58.8.6.1238H",
 "recent": false,
 "long": true
 },
@@ -9683,13 +9689,13 @@
 "n": 59,
 "d": 8,
 "w": 5,
-"lo": 164,
+"lo": 165,
 "hi": 165,
 "lsrc": [
-"Łoj"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a59.8.5.164H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a59.8.5.165H",
 "recent": false,
 "long": true
 },
@@ -9697,13 +9703,13 @@
 "n": 59,
 "d": 8,
 "w": 6,
-"lo": 1272,
+"lo": 1274,
 "hi": 1593,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a59.8.6.1272H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a59.8.6.1274H",
 "recent": false,
 "long": true
 },
@@ -9711,13 +9717,13 @@
 "n": 59,
 "d": 8,
 "w": 7,
-"lo": 6827,
+"lo": 6851,
 "hi": 12870,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d8/a59.8.7.6827H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a59.8.7.6851H",
 "recent": false,
 "long": true
 },
@@ -9739,13 +9745,13 @@
 "n": 60,
 "d": 8,
 "w": 6,
-"lo": 1320,
+"lo": 1330,
 "hi": 1650,
 "lsrc": [
-"s"
+"Kr"
 ],
 "usrc": [],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d8/a60.8.6.1330H",
 "recent": false,
 "long": true
 },
@@ -11107,13 +11113,13 @@
 "n": 30,
 "d": 10,
 "w": 8,
-"lo": 108,
+"lo": 112,
 "hi": 247,
 "lsrc": [
-"c"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/i30.8",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a30.10.8.112H",
 "recent": false
 },
 {
@@ -11133,13 +11139,13 @@
 "n": 30,
 "d": 10,
 "w": 10,
-"lo": 373,
+"lo": 377,
 "hi": 1569,
 "lsrc": [
-"Cha"
+"Mea"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a30.10.10.373H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a30.10.10.377H",
 "recent": false
 },
 {
@@ -11176,30 +11182,30 @@
 "n": 30,
 "d": 10,
 "w": 13,
-"lo": 945,
+"lo": 972,
 "hi": 6724,
 "lsrc": [
-"Mea"
+"Joy"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a30.10.13.945H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a30.10.13.972H",
 "recent": false
 },
 {
 "n": 30,
 "d": 10,
 "w": 14,
-"lo": 1467,
+"lo": 1471,
 "hi": 8146,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a30.10.14.1467H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a30.10.14.1471H",
 "recent": false
 },
 {
@@ -11260,15 +11266,15 @@
 "n": 31,
 "d": 10,
 "w": 9,
-"lo": 247,
+"lo": 248,
 "hi": 822,
 "lsrc": [
-"Por"
+"Joy"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a31.10.9.247H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/i31.9",
 "recent": false
 },
 {
@@ -11333,28 +11339,30 @@
 "n": 31,
 "d": 10,
 "w": 14,
-"lo": 1781,
+"lo": 1916,
 "hi": 13519,
 "lsrc": [
-"Sta"
+"Ata"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a31.10.14.1781H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a31.10.14.1916H",
 "recent": false
 },
 {
 "n": 31,
 "d": 10,
 "w": 15,
-"lo": 1922,
+"lo": 2179,
 "hi": 15031,
-"lsrc": [],
+"lsrc": [
+"Kr"
+],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a31.10.15.1922H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a31.10.15.2179H",
 "recent": false
 },
 {
@@ -11372,15 +11380,15 @@
 "n": 32,
 "d": 10,
 "w": 7,
-"lo": 64,
+"lo": 67,
 "hi": 124,
 "lsrc": [
-"c"
+"Kr"
 ],
 "usrc": [
 "Rod"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/i32.7",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a32.10.7.67H",
 "recent": false
 },
 {
@@ -11471,30 +11479,30 @@
 "n": 32,
 "d": 10,
 "w": 14,
-"lo": 2325,
+"lo": 2361,
 "hi": 22213,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/i32.14",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a32.10.14.2361H",
 "recent": false
 },
 {
 "n": 32,
 "d": 10,
 "w": 15,
-"lo": 2690,
+"lo": 2772,
 "hi": 26361,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a32.10.15.2690H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a32.10.15.2772H",
 "recent": false
 },
 {
@@ -11582,13 +11590,13 @@
 "n": 34,
 "d": 10,
 "w": 8,
-"lo": 186,
+"lo": 187,
 "hi": 620,
 "lsrc": [
-"Joy"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a34.10.8.186H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a34.10.8.187H",
 "recent": false,
 "long": true
 },
@@ -11750,13 +11758,13 @@
 "n": 38,
 "d": 10,
 "w": 8,
-"lo": 296,
+"lo": 297,
 "hi": 926,
 "lsrc": [
-"Joy"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a38.10.8.296H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a38.10.8.297H",
 "recent": false,
 "long": true
 },
@@ -11790,13 +11798,13 @@
 "n": 39,
 "d": 10,
 "w": 8,
-"lo": 325,
+"lo": 328,
 "hi": 1135,
 "lsrc": [
-"Por"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a39.10.8.325H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a39.10.8.328H",
 "recent": false,
 "long": true
 },
@@ -11832,13 +11840,13 @@
 "n": 40,
 "d": 10,
 "w": 8,
-"lo": 365,
+"lo": 405,
 "hi": 1225,
 "lsrc": [
-"Yu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a40.10.8.365H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a40.10.8.405H",
 "recent": false,
 "long": true
 },
@@ -11874,13 +11882,13 @@
 "n": 41,
 "d": 10,
 "w": 8,
-"lo": 410,
+"lo": 423,
 "hi": 1317,
 "lsrc": [
-"Fe"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/i41.8",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a41.10.8.423H",
 "recent": false,
 "long": true
 },
@@ -11914,13 +11922,13 @@
 "n": 42,
 "d": 10,
 "w": 8,
-"lo": 462,
+"lo": 483,
 "hi": 1412,
 "lsrc": [
-"Yu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a42.10.8.462H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a42.10.8.483H",
 "recent": false,
 "long": true
 },
@@ -11954,13 +11962,13 @@
 "n": 43,
 "d": 10,
 "w": 8,
-"lo": 489,
+"lo": 517,
 "hi": 1709,
 "lsrc": [
-"Por"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a43.10.8.489H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a43.10.8.517H",
 "recent": false,
 "long": true
 },
@@ -11996,13 +12004,13 @@
 "n": 44,
 "d": 10,
 "w": 8,
-"lo": 550,
+"lo": 594,
 "hi": 1892,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/i44.8",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a44.10.8.594H",
 "recent": false,
 "long": true
 },
@@ -12038,13 +12046,13 @@
 "n": 45,
 "d": 10,
 "w": 8,
-"lo": 630,
+"lo": 645,
 "hi": 2013,
 "lsrc": [
-"Yu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a45.10.8.630H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a45.10.8.645H",
 "recent": false,
 "long": true
 },
@@ -12094,13 +12102,13 @@
 "n": 47,
 "d": 10,
 "w": 6,
-"lo": 63,
+"lo": 65,
 "hi": 70,
 "lsrc": [
-"s"
+"Kr"
 ],
 "usrc": [],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a47.10.6.65H",
 "recent": false,
 "long": true
 },
@@ -12108,13 +12116,13 @@
 "n": 47,
 "d": 10,
 "w": 7,
-"lo": 334,
+"lo": 335,
 "hi": 449,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a47.10.7.334H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a47.10.7.335H",
 "recent": false,
 "long": true
 },
@@ -12122,13 +12130,13 @@
 "n": 47,
 "d": 10,
 "w": 8,
-"lo": 798,
+"lo": 800,
 "hi": 2314,
 "lsrc": [
-"Mad"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a47.10.8.798H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a47.10.8.800H",
 "recent": false,
 "long": true
 },
@@ -12162,13 +12170,13 @@
 "n": 48,
 "d": 10,
 "w": 8,
-"lo": 915,
+"lo": 923,
 "hi": 2694,
 "lsrc": [
-"Sma"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a48.10.8.915H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a48.10.8.923H",
 "recent": false,
 "long": true
 },
@@ -12202,13 +12210,13 @@
 "n": 49,
 "d": 10,
 "w": 8,
-"lo": 1047,
+"lo": 1059,
 "hi": 2940,
 "lsrc": [
-"Sma"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a49.10.8.1047H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a49.10.8.1059H",
 "recent": false,
 "long": true
 },
@@ -12216,11 +12224,13 @@
 "n": 50,
 "d": 10,
 "w": 6,
-"lo": 73,
+"lo": 74,
 "hi": 75,
-"lsrc": [],
+"lsrc": [
+"Kr"
+],
 "usrc": [],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a50.10.6.74H",
 "recent": false,
 "long": true
 },
@@ -12228,13 +12238,13 @@
 "n": 50,
 "d": 10,
 "w": 7,
-"lo": 403,
+"lo": 405,
 "hi": 521,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a50.10.7.403H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a50.10.7.405H",
 "recent": false,
 "long": true
 },
@@ -12242,13 +12252,13 @@
 "n": 50,
 "d": 10,
 "w": 8,
-"lo": 1206,
+"lo": 1214,
 "hi": 3150,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a50.10.8.1206H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a50.10.8.1214H",
 "recent": false,
 "long": true
 },
@@ -12256,13 +12266,13 @@
 "n": 51,
 "d": 10,
 "w": 6,
-"lo": 79,
+"lo": 82,
 "hi": 85,
 "lsrc": [
-"c"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a51.10.6.79H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a51.10.6.82H",
 "recent": false,
 "long": true
 },
@@ -12284,13 +12294,13 @@
 "n": 51,
 "d": 10,
 "w": 8,
-"lo": 1389,
+"lo": 1396,
 "hi": 3321,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a51.10.8.1389H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a51.10.8.1396H",
 "recent": false,
 "long": true
 },
@@ -12298,13 +12308,13 @@
 "n": 52,
 "d": 10,
 "w": 6,
-"lo": 82,
+"lo": 83,
 "hi": 86,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a52.10.6.82H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a52.10.6.83H",
 "recent": false,
 "long": true
 },
@@ -12326,13 +12336,13 @@
 "n": 52,
 "d": 10,
 "w": 8,
-"lo": 1603,
+"lo": 1608,
 "hi": 3549,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a52.10.8.1603H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a52.10.8.1608H",
 "recent": false,
 "long": true
 },
@@ -12340,13 +12350,13 @@
 "n": 53,
 "d": 10,
 "w": 6,
-"lo": 84,
+"lo": 85,
 "hi": 88,
 "lsrc": [
-"Ha"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a53.10.6.84H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a53.10.6.85H",
 "recent": false,
 "long": true
 },
@@ -12368,13 +12378,13 @@
 "n": 53,
 "d": 10,
 "w": 8,
-"lo": 1840,
+"lo": 1851,
 "hi": 4173,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a53.10.8.1840H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a53.10.8.1851H",
 "recent": false,
 "long": true
 },
@@ -12408,13 +12418,13 @@
 "n": 54,
 "d": 10,
 "w": 8,
-"lo": 2122,
+"lo": 2137,
 "hi": 4394,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a54.10.8.2122H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a54.10.8.2137H",
 "recent": false,
 "long": true
 },
@@ -12436,13 +12446,13 @@
 "n": 55,
 "d": 10,
 "w": 7,
-"lo": 521,
+"lo": 522,
 "hi": 707,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a55.10.7.521H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a55.10.7.522H",
 "recent": false,
 "long": true
 },
@@ -12450,13 +12460,13 @@
 "n": 55,
 "d": 10,
 "w": 8,
-"lo": 2452,
+"lo": 2471,
 "hi": 4661,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a55.10.8.2452H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a55.10.8.2471H",
 "recent": false,
 "long": true
 },
@@ -12464,13 +12474,13 @@
 "n": 56,
 "d": 10,
 "w": 6,
-"lo": 93,
+"lo": 94,
 "hi": 101,
 "lsrc": [
-"Sa"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a56.10.6.93",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a56.10.6.94",
 "recent": false,
 "long": true
 },
@@ -12478,13 +12488,13 @@
 "n": 56,
 "d": 10,
 "w": 7,
-"lo": 589,
+"lo": 590,
 "hi": 728,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a56.10.7.589H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a56.10.7.590H",
 "recent": false,
 "long": true
 },
@@ -12492,13 +12502,13 @@
 "n": 56,
 "d": 10,
 "w": 8,
-"lo": 2849,
+"lo": 2873,
 "hi": 4949,
 "lsrc": [
-"Yu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a56.10.8.2849H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a56.10.8.2873H",
 "recent": false,
 "long": true
 },
@@ -12506,13 +12516,13 @@
 "n": 57,
 "d": 10,
 "w": 6,
-"lo": 96,
+"lo": 101,
 "hi": 104,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a57.10.6.96H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a57.10.6.101H",
 "recent": false,
 "long": true
 },
@@ -12520,13 +12530,13 @@
 "n": 57,
 "d": 10,
 "w": 7,
-"lo": 605,
+"lo": 607,
 "hi": 822,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a57.10.7.605H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a57.10.7.607H",
 "recent": false,
 "long": true
 },
@@ -12534,13 +12544,13 @@
 "n": 57,
 "d": 10,
 "w": 8,
-"lo": 2905,
+"lo": 2961,
 "hi": 5187,
 "lsrc": [
-"Yu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a57.10.8.2905H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a57.10.8.2961H",
 "recent": false,
 "long": true
 },
@@ -12548,13 +12558,13 @@
 "n": 58,
 "d": 10,
 "w": 6,
-"lo": 99,
+"lo": 102,
 "hi": 106,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a58.10.6.99H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a58.10.6.102H",
 "recent": false,
 "long": true
 },
@@ -12562,13 +12572,13 @@
 "n": 58,
 "d": 10,
 "w": 7,
-"lo": 617,
+"lo": 622,
 "hi": 861,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a58.10.7.617H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a58.10.7.622H",
 "recent": false,
 "long": true
 },
@@ -12576,13 +12586,13 @@
 "n": 58,
 "d": 10,
 "w": 8,
-"lo": 2990,
+"lo": 3018,
 "hi": 5959,
 "lsrc": [
-"Yu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a58.10.8.2990H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a58.10.8.3018H",
 "recent": false,
 "long": true
 },
@@ -12590,13 +12600,13 @@
 "n": 59,
 "d": 10,
 "w": 6,
-"lo": 100,
+"lo": 104,
 "hi": 108,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a59.10.6.100H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a59.10.6.104H",
 "recent": false,
 "long": true
 },
@@ -12604,13 +12614,13 @@
 "n": 59,
 "d": 10,
 "w": 7,
-"lo": 638,
+"lo": 640,
 "hi": 893,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a59.10.7.638H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a59.10.7.640H",
 "recent": false,
 "long": true
 },
@@ -12618,13 +12628,13 @@
 "n": 59,
 "d": 10,
 "w": 8,
-"lo": 3073,
+"lo": 3108,
 "hi": 6349,
 "lsrc": [
-"Yu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a59.10.8.3073H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a59.10.8.3108H",
 "recent": false,
 "long": true
 },
@@ -12646,13 +12656,13 @@
 "n": 60,
 "d": 10,
 "w": 7,
-"lo": 642,
+"lo": 658,
 "hi": 925,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a60.10.7.642H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a60.10.7.658H",
 "recent": false,
 "long": true
 },
@@ -12660,13 +12670,13 @@
 "n": 60,
 "d": 10,
 "w": 8,
-"lo": 3139,
+"lo": 3213,
 "hi": 6697,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a60.10.8.3139H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a60.10.8.3213H",
 "recent": false,
 "long": true
 },
@@ -12674,13 +12684,13 @@
 "n": 61,
 "d": 10,
 "w": 6,
-"lo": 111,
+"lo": 112,
 "hi": 122,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/i61.6",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a61.10.6.112H",
 "recent": false,
 "long": true
 },
@@ -12688,13 +12698,13 @@
 "n": 61,
 "d": 10,
 "w": 7,
-"lo": 679,
+"lo": 682,
 "hi": 958,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a61.10.7.679H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a61.10.7.682H",
 "recent": false,
 "long": true
 },
@@ -12702,13 +12712,13 @@
 "n": 61,
 "d": 10,
 "w": 8,
-"lo": 3354,
+"lo": 3385,
 "hi": 7053,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a61.10.8.3354H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a61.10.8.3385H",
 "recent": false,
 "long": true
 },
@@ -12716,13 +12726,13 @@
 "n": 62,
 "d": 10,
 "w": 6,
-"lo": 115,
+"lo": 118,
 "hi": 124,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a62.10.6.115H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a62.10.6.118H",
 "recent": false,
 "long": true
 },
@@ -12730,13 +12740,13 @@
 "n": 62,
 "d": 10,
 "w": 7,
-"lo": 755,
+"lo": 760,
 "hi": 1079,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a62.10.7.755H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a62.10.7.760H",
 "recent": false,
 "long": true
 },
@@ -12744,13 +12754,13 @@
 "n": 62,
 "d": 10,
 "w": 8,
-"lo": 3784,
+"lo": 3839,
 "hi": 7424,
 "lsrc": [
-"Pr"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a62.10.8.3784H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a62.10.8.3839H",
 "recent": false,
 "long": true
 },
@@ -12772,13 +12782,13 @@
 "n": 63,
 "d": 10,
 "w": 7,
-"lo": 841,
+"lo": 846,
 "hi": 1116,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a63.10.7.841H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a63.10.7.846H",
 "recent": false,
 "long": true
 },
@@ -12786,13 +12796,13 @@
 "n": 63,
 "d": 10,
 "w": 8,
-"lo": 4296,
+"lo": 4357,
 "hi": 8497,
 "lsrc": [
-"Yu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a63.10.8.4296H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a63.10.8.4357H",
 "recent": false,
 "long": true
 },
@@ -12814,13 +12824,13 @@
 "n": 64,
 "d": 10,
 "w": 8,
-"lo": 4904,
+"lo": 4960,
 "hi": 8928,
 "lsrc": [
-"Yu"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d10/a64.10.8.4904H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d10/a64.10.8.4960H",
 "recent": false,
 "long": true
 },
@@ -14148,11 +14158,13 @@
 "n": 33,
 "d": 12,
 "w": 8,
-"lo": 36,
+"lo": 37,
 "hi": 41,
-"lsrc": [],
+"lsrc": [
+"Kr"
+],
 "usrc": [],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a33.12.8.37H",
 "recent": false,
 "long": true
 },
@@ -14316,13 +14328,13 @@
 "n": 37,
 "d": 12,
 "w": 8,
-"lo": 54,
+"lo": 55,
 "hi": 74,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a37.12.8.54",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a37.12.8.55",
 "recent": false,
 "long": true
 },
@@ -14394,13 +14406,13 @@
 "n": 40,
 "d": 12,
 "w": 8,
-"lo": 85,
+"lo": 86,
 "hi": 110,
 "lsrc": [
-"g"
+"Joy"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/i40.8",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a40.12.8.86H",
 "recent": false,
 "long": true
 },
@@ -14422,7 +14434,7 @@
 "n": 41,
 "d": 12,
 "w": 8,
-"lo": 85,
+"lo": 86,
 "hi": 128,
 "lsrc": [],
 "usrc": [],
@@ -14726,13 +14738,13 @@
 "n": 53,
 "d": 12,
 "w": 7,
-"lo": 58,
+"lo": 59,
 "hi": 60,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a53.12.7.58",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a53.12.7.59",
 "recent": false,
 "long": true
 },
@@ -14768,13 +14780,13 @@
 "n": 54,
 "d": 12,
 "w": 8,
-"lo": 352,
+"lo": 354,
 "hi": 405,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a54.12.8.352H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a54.12.8.354H",
 "recent": false,
 "long": true
 },
@@ -14796,13 +14808,13 @@
 "n": 55,
 "d": 12,
 "w": 8,
-"lo": 355,
+"lo": 356,
 "hi": 419,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a55.12.8.355H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a55.12.8.356H",
 "recent": false,
 "long": true
 },
@@ -14848,13 +14860,13 @@
 "n": 57,
 "d": 12,
 "w": 8,
-"lo": 375,
+"lo": 377,
 "hi": 513,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a57.12.8.375H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a57.12.8.377H",
 "recent": false,
 "long": true
 },
@@ -14890,11 +14902,13 @@
 "n": 59,
 "d": 12,
 "w": 7,
-"lo": 73,
+"lo": 74,
 "hi": 75,
-"lsrc": [],
+"lsrc": [
+"Kr"
+],
 "usrc": [],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a59.12.7.74H",
 "recent": false,
 "long": true
 },
@@ -14902,13 +14916,13 @@
 "n": 59,
 "d": 12,
 "w": 8,
-"lo": 425,
+"lo": 427,
 "hi": 545,
 "lsrc": [
-"E"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a59.12.8.425H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a59.12.8.427H",
 "recent": false,
 "long": true
 },
@@ -14930,13 +14944,13 @@
 "n": 60,
 "d": 12,
 "w": 8,
-"lo": 450,
+"lo": 452,
 "hi": 562,
 "lsrc": [
-"sb"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a60.12.8.450H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a60.12.8.452H",
 "recent": false,
 "long": true
 },
@@ -14944,13 +14958,13 @@
 "n": 61,
 "d": 12,
 "w": 7,
-"lo": 80,
+"lo": 82,
 "hi": 86,
 "lsrc": [
-"Bo"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a61.12.7.80H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a61.12.7.82H",
 "recent": false,
 "long": true
 },
@@ -14958,13 +14972,13 @@
 "n": 61,
 "d": 12,
 "w": 8,
-"lo": 474,
+"lo": 475,
 "hi": 587,
 "lsrc": [
-"sb"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a61.12.8.474H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a61.12.8.475H",
 "recent": false,
 "long": true
 },
@@ -14972,13 +14986,13 @@
 "n": 62,
 "d": 12,
 "w": 7,
-"lo": 81,
+"lo": 83,
 "hi": 88,
 "lsrc": [
-"Ha"
+"Kr"
 ],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d12/a62.12.7.81H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d12/a62.12.7.83H",
 "recent": false,
 "long": true
 },
@@ -15752,15 +15766,15 @@
 "n": 30,
 "d": 14,
 "w": 12,
-"lo": 36,
+"lo": 39,
 "hi": 62,
 "lsrc": [
-"c"
+"Kr"
 ],
 "usrc": [
 "Po"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d14/i30.12",
+"link": "https://aeb.win.tue.nl/codes/cwc/d14/a30.14.12.39H",
 "recent": false
 },
 {
@@ -16081,15 +16095,15 @@
 "n": 34,
 "d": 14,
 "w": 14,
-"lo": 150,
+"lo": 151,
 "hi": 686,
 "lsrc": [
-"Por"
+"Joy"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d14/a34.14.14.150H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d14/a34.14.14.151H",
 "recent": false,
 "long": true
 },
@@ -16165,13 +16179,15 @@
 "n": 37,
 "d": 14,
 "w": 14,
-"lo": 396,
+"lo": 398,
 "hi": 2560,
-"lsrc": [],
+"lsrc": [
+"Kr"
+],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d14/a37.14.14.396H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d14/a37.14.14.398H",
 "recent": false,
 "long": true
 },
@@ -16191,15 +16207,15 @@
 "n": 38,
 "d": 14,
 "w": 14,
-"lo": 440,
+"lo": 449,
 "hi": 3962,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d14/a38.14.14.440H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d14/a38.14.14.449H",
 "recent": false,
 "long": true
 },
@@ -16219,15 +16235,15 @@
 "n": 39,
 "d": 14,
 "w": 14,
-"lo": 481,
+"lo": 511,
 "hi": 5967,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d14/a39.14.14.481H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d14/a39.14.14.511H",
 "recent": false,
 "long": true
 },
@@ -16247,15 +16263,15 @@
 "n": 40,
 "d": 14,
 "w": 14,
-"lo": 542,
+"lo": 581,
 "hi": 7457,
 "lsrc": [
-"Ban"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d14/a40.14.14.542H",
+"link": "https://aeb.win.tue.nl/codes/cwc/d14/a40.14.14.581H",
 "recent": false,
 "long": true
 },
@@ -16275,15 +16291,15 @@
 "n": 41,
 "d": 14,
 "w": 14,
-"lo": 615,
+"lo": 659,
 "hi": 10387,
 "lsrc": [
-"g"
+"Kr"
 ],
 "usrc": [
 "J"
 ],
-"link": "https://aeb.win.tue.nl/codes/cwc/d14/i41.14",
+"link": "https://aeb.win.tue.nl/codes/cwc/d14/a41.14.14.659H",
 "recent": false,
 "long": true
 },
@@ -16547,11 +16563,13 @@
 "n": 61,
 "d": 14,
 "w": 8,
-"lo": 57,
+"lo": 60,
 "hi": 61,
-"lsrc": [],
+"lsrc": [
+"Kr"
+],
 "usrc": [],
-"link": "",
+"link": "https://aeb.win.tue.nl/codes/cwc/d14/a61.14.8.60H",
 "recent": false,
 "long": true
 },
@@ -16559,13 +16577,11 @@
 "n": 62,
 "d": 14,
 "w": 8,
-"lo": 58,
+"lo": 60,
 "hi": 62,
-"lsrc": [
-"Sa"
-],
+"lsrc": [],
 "usrc": [],
-"link": "https://aeb.win.tue.nl/codes/cwc/d14/a62.14.8.58",
+"link": "",
 "recent": false,
 "long": true
 },
