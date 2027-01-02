@@ -408,6 +408,20 @@
  {
   "n": 25,
   "d": 6,
+  "w": 11,
+  "size": 8905,
+  "previous": 8894,
+  "file": "codes/d6/a25.6.11.8905.txt",
+  "author": "Benjamin Meadows",
+  "github": "TheBenMeadows",
+  "date": "2027-01-01",
+  "method": "Published in a pull request to the V3R1T4S repository (https://github.com/elder-plinius/V3R1T4S/pull/1648); the search method is described there. Added here with a link to the original; verified with verify.py.",
+  "link": "https://github.com/elder-plinius/V3R1T4S/pull/1648",
+  "added_by": "DenysPiven"
+ },
+ {
+  "n": 25,
+  "d": 6,
   "w": 12,
   "size": 9915,
   "previous": 9910,
