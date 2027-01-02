@@ -1,0 +1,7 @@
+{
+ "author": "Vin Busquet",
+ "github": "computationalcore",
+ "date": "2026-12-26",
+ "method": "A union of 165 orbits of a permutation group of order 16 that fixes 6 of the 26 coordinates. The group is that of an earlier code of ours with 1565 words. A local search over the orbits, started from nothing, reached 1581 words in six of 16 runs. AI agents of Vina Science, a Vinaverse project I direct, wrote and ran the search and the checks.",
+ "previous": 1520
+}
